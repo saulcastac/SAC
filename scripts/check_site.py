@@ -38,7 +38,7 @@ for file in [ROOT/'index.html',ROOT/'gracias.html',ROOT/'privacidad.html',ROOT/'
    if parts.fragment:
     target_page=Page();target_page.feed((ROOT/target).read_text())
     assert any(a.get('id')==parts.fragment for _,a in target_page.nodes),f'Broken anchor {file}: {url}'
- if file.name not in ('gracias.html','privacidad.html'):
+ if file.name not in ('gracias.html','privacidad.html') and file.stem!=ACOMP:
   forms=[a for tag,a in page.nodes if tag=='form'];assert len(forms)==1
   assert forms[0]['method']=='POST' and forms[0]['action']=='https://formsubmit.co/saulcastac@gmail.com'
   inputs={a.get('name'):a for tag,a in page.nodes if tag in ('input','textarea','select')}
@@ -81,6 +81,8 @@ for anchor in ['piloto','contacto']:assert any(a.get('id')==anchor for _,a in ap
 wa=[a for tag,a in ap.nodes if tag=='a' and 'wa.me' in a.get('href','')]
 assert len(wa)>=6 and all('?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Acompa%C3%B1amiento' in a['href'] for a in wa),'prefilled WhatsApp'
 assert {a.get('data-whatsapp') for a in wa}=={'hero','piloto','inversion','contacto','sticky'},'WhatsApp placements'
+assert not any(tag=='form' for tag,_ in ap.nodes),'closing goes to the diagnostic, no form'
+assert any(tag=='a' and a.get('href')=='/diagnostico/' and a.get('data-cta')=='contacto-diagnostico' for tag,a in ap.nodes),'diagnostic CTA'
 schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',acm,re.S).group(1))
 assert schema['@type']=='FAQPage' and len(schema['mainEntity'])==10
 from html import unescape
@@ -91,4 +93,4 @@ assert sum(tag=='section' and a.get('id')=='direccion-ia' for tag,a in pages['in
 for path in ['/',*routes,'/privacidad.html','/gracias.html','/styles.css','/main.js','/analytics.js','/og-image.png','/sitemap.xml','/robots.txt']:
  with urlopen('http://127.0.0.1:8000'+path) as response:
   assert response.status==200,path
-print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 9 H2, anchors, prefilled WhatsApp by section, FAQPage); 8 pages; 7 clean routes; noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')
+print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 9 H2, anchors, prefilled WhatsApp by section, FAQPage, diagnostic CTA instead of a form); 8 pages; 7 clean routes; noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')

@@ -354,7 +354,7 @@ ACOMP = dict(
  first_cycle_price='$12,470 MXN',  # se muestra «<precio> + IVA»
  quote_attribution='Equipo SAC',
  privacy_measure='Además, firmamos un acuerdo de confidencialidad con tu empresa.',
- call_minutes=45,
+ call_minutes=None,  # la agenda del diagnóstico ofrece 30 min; alinear HubSpot y diagnostico.js antes de poner un número aquí
  # 1. Hero
  eyebrow='Acompañamiento mensual en IA para empresas',
  h1='Tú conoces tu negocio. Nosotros, la IA.',
@@ -415,8 +415,12 @@ ACOMP = dict(
  invest_first_alt='Precio fijo que te damos en la primera conversación. Incluye una mejora entendida, construida, implementada y medida.',
  invest_monthly='La mensualidad depende de tres cosas: el tamaño de tu empresa, qué tanto usan hoy la tecnología y cuántas áreas quieres mejorar a la vez. Te la proponemos al cierre del primer ciclo, con base en lo que vimos juntos.',
  # 10. Contacto
- contact_text='Cuéntanos qué te gustaría mejorar. En una conversación te decimos por dónde empezaríamos.',
- placeholder='Ej.: el seguimiento de ventas, la captura de facturas…',
+ # 10. Cierre: el diagnóstico califica al prospecto (HubSpot) y le abre la agenda; WhatsApp es la alternativa directa.
+ contact_text='Contesta 10 preguntas (3 minutos), ve tu diagnóstico y agenda una llamada de {minutes} minutos con nosotros.',
+ contact_text_alt='Contesta 10 preguntas (3 minutos), ve tu diagnóstico y agenda una llamada con nosotros.',
+ contact_steps=['Contestas 10 preguntas sobre tu empresa.', 'Ves tu diagnóstico en pantalla: dónde la IA te puede ahorrar más.', 'Eliges el horario para hablar con nosotros.'],
+ contact_cta='Haz el diagnóstico y agenda tu llamada',
+ contact_alt='¿Prefieres hablar directo?',
 )
 
 
@@ -459,29 +463,6 @@ def acomp_wa(label, placement, cls='button button-lime acm-wa'):
  return f'<a class="{cls}" href="https://wa.me/524921191702?text={quote(ACOMP["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp="{placement}">{WA_ICON}<span>{e(label)}</span></a>'
 
 
-def acomp_form():
- a = ACOMP
- utm = ''.join(f'<input type="hidden" name="{k}" value="">' for k in ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'])
- return f'''<form id="contact-form" class="acm-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="{a['service']}" data-ajax="https://formsubmit.co/ajax/saulcastac@gmail.com" data-success="Gracias. Te escribimos muy pronto por WhatsApp.">
-<input type="hidden" name="_subject" value="Nueva consulta — Acompañamiento en IA — SAC">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="{ORIGIN}/gracias.html?canal=whatsapp">
-<input type="hidden" name="servicio_origen" value="{a['service']}">
-<input type="hidden" name="modalidad" value="acompanamiento-mensual">
-<input type="hidden" name="landing_origen" value="{SERVICE_PATH}">
-{utm}
-<input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label for="contact-name">Nombre</label><input id="contact-name" name="nombre" autocomplete="name" required maxlength="100" placeholder="Tu nombre">
-<label for="contact-whatsapp">WhatsApp</label><input id="contact-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9]{{10}}" minlength="10" maxlength="10" placeholder="10 dígitos" title="Escribe 10 dígitos, sin espacios ni guiones">
-<label for="contact-message">¿Qué te gustaría mejorar?</label><textarea id="contact-message" name="mensaje" required maxlength="2500" rows="3" placeholder="{e(a['placeholder'])}"></textarea>
-<label for="contact-company">Empresa <span class="optional-label">(opcional)</span></label><input id="contact-company" name="empresa" autocomplete="organization" maxlength="120" placeholder="Nombre de tu empresa">
-<p class="form-note">SAC SA de CV, en Zapopan, Jalisco, usará tus datos para atender esta consulta. No incluyas datos sensibles. Contacto: <a href="mailto:saulcastac@gmail.com">saulcastac@gmail.com</a>.</p>
-<label class="privacy-consent"><input type="checkbox" name="consentimiento" value="Acepto el aviso de privacidad y el tratamiento para atender mi consulta" required><span>He leído el <a href="/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto el tratamiento de mis datos para atender mi consulta.</span></label>
-<button class="button button-dark acm-submit" type="submit">Quiero que me contacten</button>
-<p class="form-note" id="form-status" role="status"></p>
-</form>'''
-
-
 def acomp_schema(faqs):
  data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
   {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a[0] if isinstance(a, tuple) else a}} for q, a in faqs]}
@@ -510,7 +491,8 @@ def render_acomp_service():
  no = ''.join(f'<li>{e(x)}</li>' for x in a['fit_no'])
  price = a['first_cycle_price']
  invest_first = (f'<p class="acm-price">{e(price)} + IVA</p><p>{e(a["invest_first"])}</p>' if price else f'<p>{e(a["invest_first_alt"])}</p>')
- contact_text = a['contact_text'].replace('En una conversación', f'En una conversación de {a["call_minutes"]} minutos') if a['call_minutes'] else a['contact_text']
+ contact_text = a['contact_text'].format(minutes=a['call_minutes']) if a['call_minutes'] else a['contact_text_alt']
+ contact_steps = ''.join(f'<li><span class="acm-step-num" aria-hidden="true">{i}</span><p>{e(t)}</p></li>' for i, t in enumerate(a['contact_steps'], 1))
  faq_items = ''.join(faq_html(q, ans[1] if isinstance(ans, tuple) else ans) for q, ans in faqs)
  og_img = ORIGIN + a['og_image']
  return f'''<!doctype html>
@@ -585,12 +567,12 @@ def render_acomp_service():
 <div class="service-faq">{faq_items}</div>
 </div></section>
 
-<section class="acm-section acm-contact" id="contacto" aria-labelledby="contact-title"><div class="container acm-contact-grid">
-<div class="acm-contact-copy"><h2 id="contact-title">Hablemos de tu empresa</h2><p>{e(contact_text)}</p>
-{acomp_wa('Escríbenos por WhatsApp', 'contacto', 'button button-dark acm-wa')}
-<p class="acm-or">o déjanos tus datos y te contactamos</p></div>
-<div class="contact-form-wrap acm-form-wrap">{acomp_form()}
-<p class="acm-diag-link"><a href="/diagnostico/">¿Aún no estás listo? Haz el diagnóstico gratis de 3 minutos <span aria-hidden="true">→</span></a></p></div>
+<section class="acm-section acm-contact" id="contacto" aria-labelledby="contact-title"><div class="container acm-narrow">
+<h2 id="contact-title">Hablemos de tu empresa</h2><p>{e(contact_text)}</p>
+<ol class="acm-contact-steps">{contact_steps}</ol>
+<a class="button button-dark acm-diag-cta" href="/diagnostico/" data-cta="contacto-diagnostico">{e(a['contact_cta'])}</a>
+<p class="acm-or">{e(a['contact_alt'])}</p>
+{acomp_wa('Escríbenos por WhatsApp', 'contacto', 'button acm-wa acm-wa-outline')}
 </div></section>
 
 <aside class="container related-services acm-related" aria-labelledby="related-title"><p id="related-title">También te puede interesar</p><div>{related}</div></aside>
