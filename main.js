@@ -81,3 +81,22 @@ document.querySelectorAll('a[href]').forEach(link => {
 });
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+// Acompañamiento en IA: barra fija de WhatsApp en el teléfono. Aparece al pasar el hero
+// y se oculta cuando el contacto está en pantalla (ahí ya hay un botón).
+const sticky = document.querySelector('[data-acm-sticky]');
+const stickyHero = document.getElementById('acm-hero');
+const stickyContact = document.getElementById('contacto');
+if (sticky && stickyHero && stickyContact && 'IntersectionObserver' in window) {
+  sticky.hidden = false;
+  document.body.classList.add('has-sticky');
+  const seen = { hero: true, contact: false };
+  const stickyObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { seen[entry.target === stickyHero ? 'hero' : 'contact'] = entry.isIntersecting; });
+    const show = !seen.hero && !seen.contact;
+    sticky.classList.toggle('is-visible', show);
+    sticky.setAttribute('aria-hidden', String(!show));
+    sticky.querySelector('a')?.setAttribute('tabindex', show ? '0' : '-1');
+  });
+  stickyObserver.observe(stickyHero);
+  stickyObserver.observe(stickyContact);
+}

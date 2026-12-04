@@ -53,6 +53,6 @@
     const link = event.target.closest('a');
     if (!link) return;
     if (link.dataset.cta) emit('cta_click', { placement: link.dataset.cta });
-    if (new URL(link.href, location.href).hostname === 'wa.me') emit('whatsapp_click');
+    if (new URL(link.href, location.href).hostname === 'wa.me') emit('whatsapp_click', link.dataset.whatsapp ? { placement: link.dataset.whatsapp.slice(0, 40) } : {});
   });
 })();

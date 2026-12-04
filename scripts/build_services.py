@@ -36,7 +36,7 @@ SERVICES = [
  expectation='Acordamos participantes, objetivos, modalidad y materiales antes de empezar. Usamos ejemplos autorizados o anonimizados, sin exponer información sensible.', evidence=None,
  faqs=[('¿El equipo necesita conocimientos técnicos?','No. Adaptamos el taller al punto de partida de las personas y a sus responsabilidades. El objetivo es que puedan aplicar lo aprendido en su trabajo.'),('¿Enseñan una sola herramienta?','Seleccionamos herramientas según las tareas y el acceso que tenga tu empresa. También trabajamos criterios que sirven más allá de una plataforma.'),('¿Qué se lleva el equipo?','Ejercicios trabajados, recomendaciones de uso y materiales prácticos según el alcance acordado. Incluimos cómo revisar resultados y cuidar la información.'),('¿Qué duración y modalidad tiene?','Las definimos según los objetivos, el tamaño del grupo y el nivel de profundidad. La propuesta detalla sesiones, modalidad y herramientas o licencias necesarias.')],
  contact='¿Qué podría hacer mejor tu equipo con IA?', contact_text='Cuéntanos qué áreas participarían y qué tareas te gustaría que aprendieran a resolver.', placeholder='Por ejemplo: somos un equipo de ventas y queremos preparar mejores propuestas…'),
- dict(slug='acompanamiento-ia', name='Dirección de IA externa', custom=True),
+ dict(slug='acompanamiento-ia', name='Acompañamiento en IA', custom=True),
  dict(slug='desarrollo-web', name='Desarrollo web y software', title='Desarrollo web y software a medida | SAC',
  description='Sitios corporativos, páginas de captación, aplicaciones y plataformas internas diseñadas para las necesidades de tu negocio. Desarrollo a medida con SAC.',
  hero='Una buena idea necesita algo más que verse bien. <em>Necesita funcionar.</em>', intro='Diseñamos y construimos sitios, plataformas y herramientas a medida para conectar tu negocio con sus clientes y mejorar cómo trabaja tu equipo.', cta='Cuéntanos qué quieres construir', kicker='ESTRATEGIA. DISEÑO. SOFTWARE EN OPERACIÓN.',
@@ -337,29 +337,267 @@ def head(title, description, url, canonical, robots=''):
 FOOTER = '''<footer class="footer theme-dark"><div class="container footer-top"><a href="/" class="footer-brand" aria-label="SAC, inicio">SAC<span>.</span></a><span>TECHNOLOGY STUDIO<br>DESIGNED TO SOLVE.</span><a href="#inicio" class="back-top">VOLVER ARRIBA</a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> SAC. Technology Studio.</span><a href="/privacidad.html">Aviso de privacidad</a><button type="button" data-cookie-settings hidden>Cookies</button></div></footer>'''
 
 
-def render_caio_service():
+# ---------------------------------------------------------------------------
+# Acompañamiento en IA — página de servicio (/servicios/acompanamiento-ia).
+# Copy del documento «Copy landing Acompañamiento IA — SAC» (4 dic 2026).
+# Copiar literal: no inventar textos, cifras, clientes ni testimonios.
+# Datos sin confirmar quedan en None y su elemento no se publica.
+# ---------------------------------------------------------------------------
+ACOMP = dict(
+ service='fractional-caio',  # identificador interno de medición (Pixel / FormSubmit), no se muestra
+ title='Acompañamiento en IA para empresas | SAC Technology Studio',
+ description='Tú conoces tu negocio, nosotros la IA. Mejoramos ventas, administración y operación con IA. Ve una mejora funcionando en 4 semanas.',
+ og_title='Tú conoces tu negocio. Nosotros, la IA.',
+ og_image='/img/og-acompanamiento-ia.png',
+ whatsapp_text='Hola, vi la página de Acompañamiento en IA de SAC y me gustaría saber cómo podrían ayudar a mi empresa.',
+ # Pendientes de confirmar con SAC (None = no se publica / se usa el texto alterno del documento).
+ first_cycle_price='$12,470 MXN',  # se muestra «<precio> + IVA»
+ quote_attribution='Equipo SAC',
+ privacy_measure='Además, firmamos un acuerdo de confidencialidad con tu empresa.',
+ call_minutes=45,
+ # 1. Hero
+ eyebrow='Acompañamiento mensual en IA para empresas',
+ h1='Tú conoces tu negocio. Nosotros, la IA.',
+ sub1='Juntos encontramos dónde se te va el tiempo y el dinero en ventas, administración y operación, y lo mejoramos con inteligencia artificial.',
+ sub2='Sin contratar a un director de IA de tiempo completo.',
+ trust=['Una mejora funcionando en 4 semanas', 'Trabajamos con tu equipo y tus proveedores actuales', 'Tú decides si seguimos'],
+ # 2. Dolores
+ pains=['Pagas herramientas de IA que casi nadie en tu equipo usa.',
+        'Sabes que hay procesos que se podrían automatizar, pero nunca hay tiempo de sentarse a verlo.',
+        'Tu equipo captura a mano lo que una máquina haría en segundos.',
+        'Te ofrecen software, pero nadie se toma el tiempo de entender tu negocio.',
+        'Ya probaste algo con IA y no sabes si te está ahorrando tiempo o dinero.'],
+ pains_close='No es falta de interés. Es que nadie ha aterrizado la IA a cómo funciona tu empresa.',
+ # 3. La fórmula
+ formula_title='Tu experiencia + nuestra tecnología',
+ formula=['El experto en IA no conoce tu negocio. Tú no tienes tiempo de volverte experto en IA.',
+          'Por eso trabajamos juntos. Tú pones lo que sabes de tus clientes, tu operación y tu gente. Nosotros ponemos la tecnología y la forma de aplicarla.',
+          'Así encontramos mejoras que ninguno de los dos vería por su cuenta.'],
+ formula_blocks=[('Tú', 'Conoces a tus clientes, tus procesos y dónde se atora tu operación.'),
+                 ('Nosotros', 'Sabemos qué puede hacer la IA hoy, qué herramienta sirve para qué y cómo ponerla a trabajar.'),
+                 ('Juntos', 'Mejoras concretas en ventas, administración y operación, medidas en tiempo y dinero.')],
+ # 4. Dónde lo aplicamos
+ areas_sub='Empezamos por lo que más tiempo o dinero te está costando hoy.',
+ areas=[('Comercial', 'chart', ['Seguimiento de prospectos que ya no se queda en el olvido.', 'Cotizaciones y propuestas en minutos, no en días.', 'Respuestas más rápidas a clientes por WhatsApp y correo.']),
+        ('Administrativo', 'doc', ['Captura de facturas y documentos sin teclear a mano.', 'Conciliaciones y reportes que antes tomaban días.', 'Estados de cuenta emitidos a tiempo y seguimiento de cobranza.', 'Información lista para decidir, no un Excel por armar.']),
+        ('Operativo', 'gear', ['Procesos que hoy dependen de una sola persona, documentados y más ágiles.', 'Información que vive en chats y hojas sueltas, ordenada en un solo lugar.', 'Control de producción e inventario al día, pensado para manufactura.', 'Menos errores repetidos y menos retrabajo.'])],
+ areas_note='Y también capacitamos a tu equipo para que encuentre sus propias mejoras.',
+ # 5. Caso VAX
+ case_text='VAX Solutions es una empresa de logística de nuestro grupo. Ahí aplicamos lo mismo que te proponemos: entender la operación, elegir qué mejorar y medirlo.',
+ case_figures=[('250–300', 'facturas procesadas al día sin captura manual'), ('~16 h', 'recuperadas cada semana')],
+ case_note='Este resultado vino de un proyecto de automatización. Además, el equipo de operación y administración empezó a usar IA en su trabajo diario.',
+ case_quote='El verdadero cambio ocurre cuando las personas empiezan a encontrar y construir soluciones por sí mismas.',
+ # 6. Primer ciclo
+ cycle_title='Tu primer mes: una mejora funcionando en 4 semanas',
+ cycle_sub='Empezamos por una mejora concreta que puedas ver funcionando en un mes. Si te gusta, cada mes repetimos el ciclo con la siguiente.',
+ weeks=[('Semana 1 · Entendemos', 'Conocemos tu operación, platicamos con tu equipo y elegimos juntos una mejora concreta.'),
+        ('Semana 2 · Construimos', 'Desarrollamos la solución con las herramientas que mejor se adapten a tu empresa.'),
+        ('Semana 3 · Implementamos', 'La ponemos en marcha y capacitamos a tu equipo para usarla en su día a día.'),
+        ('Semana 4 · Medimos y decides', 'Revisamos cuánto tiempo y dinero se ahorró. Con eso decides si seguimos con la siguiente mejora.')],
+ cycle_after='Cada mes es un ciclo completo: una nueva mejora entendida, construida, implementada y medida.',
+ monthly=['Sesiones con dirección: definimos prioridades contigo.',
+          'Plan de IA actualizado: cada iniciativa con responsable, prioridad y resultado esperado.',
+          'Trabajo con tu equipo: capacitación práctica sobre sus tareas reales.',
+          'Coordinación de la implementación: supervisamos y validamos lo que se construye, con tu equipo o tus proveedores.',
+          'Revisión de avances: qué se logró, cuánto se ahorró y qué sigue.'],
+ cycle_note='Cada ciclo incluye una mejora de alcance definido. Los desarrollos de software grandes se cotizan aparte.',
+ # 7. Para quién es
+ fit_yes=['Eres dueño o director y quieres avanzar con IA, pero no sabes por dónde empezar.',
+          'No tienes a alguien dedicado a IA dentro de la empresa.',
+          'Ya tienes equipo de tecnología o proveedores y quieres que alguien les dé dirección en IA.',
+          'Quieres resultados medibles, no solo una plática inspiradora.'],
+ fit_no=['Buscas una app o un sistema ya hecho y listo para instalar.',
+         'Solo quieres un curso de un día.',
+         'No puedes reunirte con nosotros cada semana para revisar y medir el avance.'],
+ fit_note='No reemplazamos a tu equipo de tecnología ni a tus proveedores. Trabajamos con ellos.',
+ # 8. Inversión
+ invest_first='Precio fijo. Incluye una mejora entendida, construida, implementada y medida.',
+ invest_first_alt='Precio fijo que te damos en la primera conversación. Incluye una mejora entendida, construida, implementada y medida.',
+ invest_monthly='La mensualidad depende de tres cosas: el tamaño de tu empresa, qué tanto usan hoy la tecnología y cuántas áreas quieres mejorar a la vez. Te la proponemos al cierre del primer ciclo, con base en lo que vimos juntos.',
+ # 10. Contacto
+ contact_text='Cuéntanos qué te gustaría mejorar. En una conversación te decimos por dónde empezaríamos.',
+ placeholder='Ej.: el seguimiento de ventas, la captura de facturas…',
+)
+
+
+def acomp_h1(text):
+ """Each sentence on its own line; the second in the accent colour. Text stays literal."""
+ first, _, second = text.partition('. ')
+ return f'<span>{e(first)}.</span> <em>{e(second)}</em>' if second else e(text)
+
+
+def acomp_faqs():
+ a = ACOMP
+ privacy = 'Definimos contigo qué información se usa, en qué herramientas y quién tiene acceso.' + (f' {a["privacy_measure"]}' if a['privacy_measure'] else '')
+ price = 'El primer ciclo de 4 semanas tiene precio fijo. Después, la mensualidad depende del tamaño de tu empresa, qué tanto usan hoy la tecnología y cuántas áreas quieres mejorar a la vez.' + (f' El primer ciclo cuesta {a["first_cycle_price"]} + IVA.' if a['first_cycle_price'] else '')
+ diag = 'Sí. Haz nuestro diagnóstico de IA; toma unos 3 minutos y te da una primera idea de dónde puedes empezar.'
+ return [
+  ('¿Mi equipo necesita saber de tecnología?', 'No. Trabajamos con las tareas que tu equipo ya hace y capacitamos sobre su trabajo real, paso a paso.'),
+  ('¿Tengo que comprar software o sistemas nuevos?', 'No necesariamente. Primero aprovechamos lo que ya tienes. Si hace falta una herramienta nueva, te explicamos por qué y cuánto cuesta antes de decidir.'),
+  ('¿Mi información está segura?', privacy),
+  ('¿Qué pasa si al terminar el primer ciclo no me convence?', 'En la semana 4 revisamos juntos cuánto tiempo y dinero se ahorró. Tú decides si seguimos; no hay obligación de continuar después del primer ciclo.'),
+  ('¿En qué se diferencia de contratar un proyecto o un curso?', 'Un proyecto termina cuando se entrega y un curso cuando acaba la clase. El acompañamiento es mensual: priorizamos, implementamos, medimos y volvemos a empezar con la siguiente mejora.'),
+  ('¿Trabajan con mi equipo de sistemas y mis proveedores actuales?', 'Sí. No los reemplazamos: les damos dirección en IA y coordinamos lo que se construye.'),
+  ('¿El desarrollo de software es ilimitado?', 'No. El acompañamiento tiene capacidad y entregables definidos. Los desarrollos grandes se cotizan aparte.'),
+  ('¿Cuánto cuesta?', price),
+  ('¿Qué es un Fractional CAIO?', 'Es un director de IA (Chief AI Officer) de tiempo parcial. Tienes la dirección y el conocimiento de un experto en IA sin contratarlo de tiempo completo. Eso es lo que hacemos en SAC.'),
+  ('¿Puedo empezar con algo gratis?', (diag, Raw(f'<p>{e(diag)}</p><p><a class="acm-inline-link" href="/diagnostico/">Haz el diagnóstico gratis <span aria-hidden="true">→</span></a></p>'))),
+ ]
+
+
+WA_ICON = '<svg class="acm-wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42Z"/></svg>'
+
+AREA_ICONS = {
+ 'chart': '<path d="M4 19h16M7 16v-4M12 16V8M17 16v-7"/>',
+ 'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ 'gear': '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+}
+
+
+def acomp_wa(label, placement, cls='button button-lime acm-wa'):
+ """Every WhatsApp button: prefilled message + its section for the Pixel Contact event."""
+ return f'<a class="{cls}" href="https://wa.me/524921191702?text={quote(ACOMP["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp="{placement}">{WA_ICON}<span>{e(label)}</span></a>'
+
+
+def acomp_form():
+ a = ACOMP
+ utm = ''.join(f'<input type="hidden" name="{k}" value="">' for k in ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'])
+ return f'''<form id="contact-form" class="acm-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="{a['service']}">
+<input type="hidden" name="_subject" value="Nueva consulta — Acompañamiento en IA — SAC">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{ORIGIN}/gracias.html?canal=whatsapp">
+<input type="hidden" name="servicio_origen" value="{a['service']}">
+<input type="hidden" name="modalidad" value="acompanamiento-mensual">
+<input type="hidden" name="landing_origen" value="{SERVICE_PATH}">
+{utm}
+<input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="contact-name">Nombre</label><input id="contact-name" name="nombre" autocomplete="name" required maxlength="100" placeholder="Tu nombre">
+<label for="contact-whatsapp">WhatsApp</label><input id="contact-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9]{{10}}" minlength="10" maxlength="10" placeholder="10 dígitos" title="Escribe 10 dígitos, sin espacios ni guiones">
+<label for="contact-message">¿Qué te gustaría mejorar?</label><textarea id="contact-message" name="mensaje" required maxlength="2500" rows="3" placeholder="{e(a['placeholder'])}"></textarea>
+<label for="contact-company">Empresa <span class="optional-label">(opcional)</span></label><input id="contact-company" name="empresa" autocomplete="organization" maxlength="120" placeholder="Nombre de tu empresa">
+<p class="form-note">SAC SA de CV, en Zapopan, Jalisco, usará tus datos para atender esta consulta. No incluyas datos sensibles. Contacto: <a href="mailto:saulcastac@gmail.com">saulcastac@gmail.com</a>.</p>
+<label class="privacy-consent"><input type="checkbox" name="consentimiento" value="Acepto el aviso de privacidad y el tratamiento para atender mi consulta" required><span>He leído el <a href="/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto el tratamiento de mis datos para atender mi consulta.</span></label>
+<button class="button button-dark acm-submit" type="submit">Quiero que me contacten</button>
+<p class="form-note" id="form-status" role="status">Al continuar, FormSubmit verificará el envío para protegernos del spam.</p>
+</form>'''
+
+
+def acomp_schema(faqs):
+ data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+  {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a[0] if isinstance(a, tuple) else a}} for q, a in faqs]}
+ return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def render_acomp_service():
+ a = ACOMP
  url = ORIGIN + SERVICE_PATH
- others = ''.join(f'<a href="/servicios/{o["slug"]}">{e(o["name"])}</a>' for o in SERVICES if o['slug'] != 'acompanamiento-ia')
- return f'''{head(CAIO['service_title'], CAIO['service_description'], url, True)}<body class="service-page caio-page" data-service="{CAIO['service']}">
-{header(current=SERVICE_PATH)}
+ faqs = acomp_faqs()
+ svc = {s['slug']: s['name'] for s in SERVICES}
+ related = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in [('/servicios/automatizacion-ia', svc['automatizacion-ia']), ('/servicios/capacitacion-ia', svc['capacitacion-ia']), ('/servicios/desarrollo-web', svc['desarrollo-web']), ('/mapa-ia', 'Mapa de IA')])
+ trust = ''.join(f'<li>{e(t)}</li>' for t in a['trust'])
+ pains = ''.join(f'<li>{e(p)}</li>' for p in a['pains'])
+ ops = ['+', '=']
+ blocks = ''
+ for i, (t, p) in enumerate(a['formula_blocks']):
+  blocks += f'<li class="acm-block{" acm-block-accent" if i == 2 else ""}"><h3>{e(t)}</h3><p>{e(p)}</p></li>'
+  if i < 2: blocks += f'<li class="acm-op" aria-hidden="true">{ops[i]}</li>'
+ areas = ''.join(f'<article class="acm-card"><svg class="acm-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{AREA_ICONS[ic]}</svg><h3>{e(t)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></article>' for t, ic, xs in a['areas'])
+ figures = ''.join(f'<div class="acm-figure"><strong>{e(n)}</strong><span>{e(t)}</span></div>' for n, t in a['case_figures'])
+ quote_by = f'<figcaption>{e(a["quote_attribution"])}</figcaption>' if a['quote_attribution'] else ''
+ weeks = ''.join(f'<li><span class="acm-step-num" aria-hidden="true">{i}</span><div><h3>{e(t)}</h3><p>{e(p)}</p></div></li>' for i, (t, p) in enumerate(a['weeks'], 1))
+ monthly = ''.join(f'<li>{e(m)}</li>' for m in a['monthly'])
+ yes = ''.join(f'<li>{e(x)}</li>' for x in a['fit_yes'])
+ no = ''.join(f'<li>{e(x)}</li>' for x in a['fit_no'])
+ price = a['first_cycle_price']
+ invest_first = (f'<p class="acm-price">{e(price)} + IVA</p><p>{e(a["invest_first"])}</p>' if price else f'<p>{e(a["invest_first_alt"])}</p>')
+ contact_text = a['contact_text'].replace('En una conversación', f'En una conversación de {a["call_minutes"]} minutos') if a['call_minutes'] else a['contact_text']
+ faq_items = ''.join(faq_html(q, ans[1] if isinstance(ans, tuple) else ans) for q, ans in faqs)
+ og_img = ORIGIN + a['og_image']
+ return f'''<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101312">
+<title>{e(a['title'])}</title><meta name="description" content="{e(a['description'])}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="SAC Technology Studio"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(a['og_title'])}"><meta property="og:description" content="{e(a['description'])}"><meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(a['og_title'])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><script src="/tracking.js" defer></script><script src="/analytics.js" defer></script><script src="/main.js" defer></script>
+{acomp_schema(faqs)}
+</head><body class="service-page acm-page" data-service="{a['service']}">
+{header(current=SERVICE_PATH, how='#piloto')}
 <main id="contenido">
-<section class="service-hero theme-dark caio-hero" aria-labelledby="hero-title"><div class="container">
-<nav class="service-breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/#empezar">Servicios</a></nav>
-<div class="service-hero-grid"><div class="service-hero-copy"><p class="eyebrow">{e(CAIO['eyebrow'])}</p><h1 id="hero-title">{H(CAIO['h1'])}</h1><p class="service-intro">{e(CAIO['intro'])}</p>
-<p class="caio-pilot-line"><strong>{e(CAIO['pilot'])}</strong> {e(CAIO['pilot_note'])}</p>
-<div class="caio-hero-actions"><a class="button button-lime" href="#contacto" data-cta="hero">{e(CAIO['cta'])} <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="#como-trabajamos" data-cta="hero-secundario">Conoce cómo funciona <span aria-hidden="true">↓</span></a></div></div>
-{cycle()}</div>
-<p class="service-hero-foot">DIRECCIÓN · ROADMAP · CAPACITACIÓN · COORDINACIÓN · SEGUIMIENTO</p>
+<section class="acm-hero theme-dark" id="acm-hero" aria-labelledby="hero-title"><div class="container acm-hero-inner">
+<nav class="service-breadcrumb acm-breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/#empezar">Servicios</a></nav>
+<p class="acm-eyebrow">{e(a['eyebrow'])}</p>
+<h1 id="hero-title">{acomp_h1(a['h1'])}</h1>
+<p class="acm-sub">{e(a['sub1'])}</p>
+<p class="acm-sub2">{e(a['sub2'])}</p>
+<div class="acm-actions">{acomp_wa('Escríbenos por WhatsApp', 'hero')}<a class="button acm-ghost" href="#piloto" data-cta="hero-secundario">Así es tu primer mes <span aria-hidden="true">↓</span></a></div>
+<ul class="acm-trust">{trust}</ul>
 </div></section>
-{problem_section()}
-{components_section()}
-{how_section()}
-{evidence_section()}
-{audience_section()}
-{faq_section(CAIO['faqs'])}
-<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="container contact-grid"><div class="contact-copy"><span class="section-label">ACOMPAÑAMIENTO MENSUAL</span><h2 id="contact-title">{e(CAIO['contact_title'])}</h2><p>{e(CAIO['contact_text'])}</p><p class="contact-reassurance">{e(CAIO['pilot'])} {e(CAIO['pricing'])}</p><div class="contact-whatsapp">{whatsapp_link()}<span class="contact-whatsapp-number">+52 492 119 1702</span></div><p class="caio-alt-path">¿Prefieres explorar primero? <a href="/diagnostico/">Haz el diagnóstico gratis</a>.</p></div><div class="contact-form-wrap"><div class="contact-form-top"><strong>Solicita una propuesta.</strong><span>ACOMPAÑAMIENTO</span></div>{caio_form(SERVICE_PATH, 'Nueva consulta — Acompañamiento mensual (Fractional CAIO) — SAC')}</div></div></section>
-<aside class="container related-services" aria-label="Otros servicios de SAC"><p>Si buscas un proyecto puntual</p><div>{others}<a href="/mapa-ia">Mapa de IA</a></div></aside>
-</main>{FOOTER}
+
+<section class="acm-section acm-pains" aria-labelledby="pains-title"><div class="container acm-narrow">
+<h2 id="pains-title">¿Te suena?</h2>
+<ul class="acm-pain-list">{pains}</ul>
+<p class="acm-pain-close">{e(a['pains_close'])}</p>
+</div></section>
+
+<section class="acm-section acm-formula" aria-labelledby="formula-title"><div class="container">
+<div class="acm-narrow"><h2 id="formula-title">{e(a['formula_title'])}</h2>
+<p class="acm-lead">{e(a['formula'][0])}</p><p>{e(a['formula'][1])}</p><p>{e(a['formula'][2])}</p></div>
+<ol class="acm-sum">{blocks}</ol>
+</div></section>
+
+<section class="acm-section acm-areas" aria-labelledby="areas-title"><div class="container">
+<div class="acm-narrow"><h2 id="areas-title">Dónde lo aplicamos</h2><p class="acm-section-sub">{e(a['areas_sub'])}</p></div>
+<div class="acm-cards">{areas}</div>
+<p class="acm-small">{e(a['areas_note'])}</p>
+</div></section>
+
+<section class="acm-section acm-case theme-dark" aria-labelledby="case-title"><div class="container">
+<div class="acm-narrow"><p class="acm-eyebrow">Caso real</p><h2 id="case-title">Lo probamos primero en casa</h2><p>{e(a['case_text'])}</p></div>
+<div class="acm-figures">{figures}</div>
+<p class="acm-small acm-case-note">{e(a['case_note'])}</p>
+<figure class="acm-quote"><blockquote><p>{e(a['case_quote'])}</p></blockquote>{quote_by}</figure>
+</div></section>
+
+<section class="acm-section acm-cycle" id="piloto" aria-labelledby="cycle-title"><div class="container acm-narrow">
+<h2 id="cycle-title">{e(a['cycle_title'])}</h2>
+<p class="acm-section-sub">{e(a['cycle_sub'])}</p>
+<ol class="acm-timeline">{weeks}</ol>
+<p class="acm-after">{e(a['cycle_after'])}</p>
+<details class="acm-accordion"><summary>Qué recibes cada mes</summary><ol>{monthly}</ol></details>
+<p class="acm-small">{e(a['cycle_note'])}</p>
+{acomp_wa('Quiero empezar mi primer ciclo', 'piloto')}
+</div></section>
+
+<section class="acm-section acm-fit" aria-labelledby="fit-title"><div class="container">
+<h2 id="fit-title">¿Es para tu empresa?</h2>
+<div class="acm-fit-cols"><div class="acm-fit-yes"><h3>Es para ti si…</h3><ul>{yes}</ul></div><div class="acm-fit-no"><h3>No es para ti si…</h3><ul>{no}</ul></div></div>
+<p class="acm-fit-note">{e(a['fit_note'])}</p>
+</div></section>
+
+<section class="acm-section acm-invest" aria-labelledby="invest-title"><div class="container">
+<h2 id="invest-title">Inversión</h2>
+<div class="acm-invest-grid"><article class="acm-invest-card"><h3>Primer ciclo de 4 semanas</h3>{invest_first}</article><article class="acm-invest-card"><h3>Después, mes a mes</h3><p>{e(a['invest_monthly'])}</p></article></div>
+{acomp_wa('Pide tu propuesta por WhatsApp', 'inversion')}
+</div></section>
+
+<section class="acm-section acm-faq" aria-labelledby="faq-title"><div class="container acm-narrow">
+<h2 id="faq-title">Preguntas frecuentes</h2>
+<div class="service-faq">{faq_items}</div>
+</div></section>
+
+<section class="acm-section acm-contact" id="contacto" aria-labelledby="contact-title"><div class="container acm-contact-grid">
+<div class="acm-contact-copy"><h2 id="contact-title">Hablemos de tu empresa</h2><p>{e(contact_text)}</p>
+{acomp_wa('Escríbenos por WhatsApp', 'contacto', 'button button-dark acm-wa')}
+<p class="acm-or">o déjanos tus datos y te contactamos</p></div>
+<div class="contact-form-wrap acm-form-wrap">{acomp_form()}
+<p class="acm-diag-link"><a href="/diagnostico/">¿Aún no estás listo? Haz el diagnóstico gratis de 3 minutos <span aria-hidden="true">→</span></a></p></div>
+</div></section>
+
+<aside class="container related-services acm-related" aria-labelledby="related-title"><p id="related-title">También te puede interesar</p><div>{related}</div></aside>
+</main>
+<div class="acm-sticky" data-acm-sticky hidden>{acomp_wa('Escríbenos por WhatsApp', 'sticky', 'acm-sticky-bar')}</div>
+<a class="acm-float" href="https://wa.me/524921191702?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>
+{FOOTER}
 </body></html>
 '''
 
@@ -393,13 +631,13 @@ def render_caio_lp():
 '''
 
 
-def header(current=''):
+def header(current='', how='#como-trabajamos'):
  caio = f'<a href="{SERVICE_PATH}"{" aria-current=\"page\"" if current == SERVICE_PATH else ""}>Dirección de IA</a>'
  return f'''<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header" id="inicio"><div class="container nav-wrap">
 <a class="brand" href="/" aria-label="SAC, ir al inicio"><span>SAC<span class="brand-dot">.</span></span><span class="brand-sub">TECHNOLOGY<br>STUDIO</span></a>
 <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
-<nav class="nav" id="nav-menu" aria-label="Principal"><a href="/#empezar">Servicios</a><a href="/#casos">Casos</a>{caio}<a href="#como-trabajamos">Cómo trabajamos</a><a class="nav-cta" href="#contacto" data-cta="header">Hablemos</a></nav>
+<nav class="nav" id="nav-menu" aria-label="Principal"><a href="/#empezar">Servicios</a><a href="/#casos">Casos</a>{caio}<a href="{how}">Cómo trabajamos</a><a class="nav-cta" href="#contacto" data-cta="header">Hablemos</a></nav>
 </div></header>'''
 
 
@@ -409,7 +647,7 @@ if __name__ == '__main__':
  for d in SERVICES:
   if not d.get('custom'):
    (ROOT / 'servicios' / (d['slug'] + '.html')).write_text(render(d))
- (ROOT / 'servicios' / 'acompanamiento-ia.html').write_text(render_caio_service())
+ (ROOT / 'servicios' / 'acompanamiento-ia.html').write_text(render_acomp_service())
  (ROOT / 'direccion-ia.html').write_text(render_caio_lp())
  # Homepage: only the block between the markers is generated.
  home = (ROOT / 'index.html').read_text()

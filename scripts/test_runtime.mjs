@@ -47,11 +47,13 @@ px.fire({event:'landing_view',service:'automatizacion-ia',landing:'/servicios/au
 px.fire({event:'contact_submit',service:'fractional-caio'});
 px.fire({event:'contact_completed',service:'fractional-caio'});
 px.fire({event:'cta_click',service:'fractional-caio',placement:'hero'});
+px.fire({event:'whatsapp_click',service:'fractional-caio',placement:'piloto'});
 let c=px.calls();
 assert.equal(c.filter(x=>x[1]==='PageView').length,1);
 assert.equal(c.filter(x=>x[1]==='ViewContent').map(x=>x[2].content_name).join(),'fractional-caio');
 assert.equal(c.filter(x=>x[1]==='Lead').length,1);assert.equal(c.find(x=>x[1]==='Lead')[2].content_name,'contacto_fractional-caio');
 assert.equal(c.find(x=>x[1]==='SubmitAttempt')[0],'trackCustom');
+assert.equal(JSON.stringify(c.find(x=>x[1]==='Contact')[2]),JSON.stringify({content_name:'fractional-caio',placement:'piloto'}));
 assert.ok(c.every(x=>!JSON.stringify(x).includes('@')));
 px=pixel('denied');px.fire({event:'contact_completed',service:'fractional-caio'});assert.equal(px.window.fbq,undefined);
-console.log('PASS: Meta bridge — single PageView, CAIO ViewContent, submit attempt separate from Lead, nothing without consent.');
+console.log('PASS: Meta bridge — single PageView, CAIO ViewContent, submit attempt separate from Lead, Contact with section, nothing without consent.');
