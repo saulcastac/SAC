@@ -84,7 +84,7 @@ El propietario confirmó que el formulario existente está activado y funciona. 
 
 Cada formulario incluye `servicio_origen`, `landing_origen`, asunto específico y `_next` hacia la página pública de agradecimiento. Nombre, correo, mensaje y consentimiento son obligatorios; empresa es opcional. Las cinco UTMs (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) se leen de la URL actual, se limitan a 200 caracteres y se adjuntan a la consulta. Se conservan al visitar enlaces a otros servicios; no se usan cookies ni almacenamiento persistente para la atribución. Sin JavaScript siguen funcionando formulario y servicio de origen, pero no se capturan UTMs.
 
-WhatsApp es secundario: `+52 492 119 1702`. Las landings preparan un mensaje con el servicio de interés. No se simula un calendario de reuniones.
+WhatsApp es secundario: `+52 33 3058 9227`. Las landings preparan un mensaje con el servicio de interés. No se simula un calendario de reuniones.
 
 ## Analítica: preparada, deshabilitada
 

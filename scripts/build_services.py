@@ -103,7 +103,7 @@ def render(d):
 {evidence(d)}
 <section class="service-section theme-dark" id="como-trabajamos" aria-labelledby="approach-title"><div class="container"><div class="service-heading"><span class="eyebrow">CÓMO TRABAJAMOS</span><h2 id="approach-title">{e(d['approach'])}</h2></div><ol class="service-steps">{steps}</ol><p class="service-expectation">{e(d['expectation'])}</p></div></section>
 <section class="service-section" aria-labelledby="faq-title"><div class="container faq-layout"><div class="service-heading"><span class="section-label">ANTES DE CONVERSAR</span><h2 id="faq-title">Preguntas<br><em>que vale la pena hacer.</em></h2></div><div class="service-faq">{faqs}</div></div></section>
-<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="container contact-grid"><div class="contact-copy"><span class="section-label">HABLEMOS DE TU NEGOCIO</span><h2 id="contact-title">{e(d['contact'])}</h2><p>{e(d['contact_text'])}</p><p class="contact-reassurance">Revisaremos tu mensaje y te responderemos por correo para definir el siguiente paso.</p><div class="contact-whatsapp"><a class="text-link" href="https://wa.me/524921191702?text={quote('Hola, me interesa '+d['name']+'.')}" target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a><span class="contact-whatsapp-number">+52 492 119 1702</span></div></div><div class="contact-form-wrap"><div class="contact-form-top"><strong>Cuéntanos qué necesitas.</strong></div>{form(d)}</div></div></section>
+<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="container contact-grid"><div class="contact-copy"><span class="section-label">HABLEMOS DE TU NEGOCIO</span><h2 id="contact-title">{e(d['contact'])}</h2><p>{e(d['contact_text'])}</p><p class="contact-reassurance">Revisaremos tu mensaje y te responderemos por correo para definir el siguiente paso.</p><div class="contact-whatsapp"><a class="text-link" href="https://wa.me/523330589227?text={quote('Hola, me interesa '+d['name']+'.')}" target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a><span class="contact-whatsapp-number">+52 33 3058 9227</span></div></div><div class="contact-form-wrap"><div class="contact-form-top"><strong>Cuéntanos qué necesitas.</strong></div>{form(d)}</div></div></section>
 <aside class="container related-services" aria-label="Otros servicios de SAC"><p>Otras formas de trabajar juntos</p><div>{others}</div></aside>
 </main><footer class="footer theme-dark"><div class="container footer-top"><a href="/" class="footer-brand" aria-label="SAC, inicio">SAC<span>.</span></a><span>TECHNOLOGY STUDIO<br>DESIGNED TO SOLVE.</span><a href="#inicio" class="back-top">VOLVER ARRIBA</a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> SAC. Technology Studio.</span><a href="/privacidad.html">Aviso de privacidad</a><button type="button" data-cookie-settings hidden>Cookies</button></div></footer>
 </body></html>
@@ -262,7 +262,7 @@ def caio_form(landing, subject):
 
 
 def whatsapp_link(cls='text-link'):
- return f'<a class="{cls}" href="https://wa.me/524921191702?text={quote(CAIO["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a>'
+ return f'<a class="{cls}" href="https://wa.me/523330589227?text={quote(CAIO["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a>'
 
 
 def problem_section():
@@ -460,7 +460,7 @@ AREA_ICONS = {
 
 def acomp_wa(label, placement, cls='button button-lime acm-wa'):
  """Every WhatsApp button: prefilled message + its section for the Pixel Contact event."""
- return f'<a class="{cls}" href="https://wa.me/524921191702?text={quote(ACOMP["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp="{placement}">{WA_ICON}<span>{e(label)}</span></a>'
+ return f'<a class="{cls}" href="https://wa.me/523330589227?text={quote(ACOMP["whatsapp_text"])}" target="_blank" rel="noopener noreferrer" data-whatsapp="{placement}">{WA_ICON}<span>{e(label)}</span></a>'
 
 
 def acomp_schema(faqs):
@@ -577,8 +577,8 @@ def render_acomp_service():
 
 <aside class="container related-services acm-related" aria-labelledby="related-title"><p id="related-title">También te puede interesar</p><div>{related}</div></aside>
 </main>
-<div class="acm-sticky" data-acm-sticky hidden><a class="acm-sticky-bar" href="/diagnostico/" data-cta="sticky-diagnostico">Haz tu diagnóstico y agenda</a><a class="acm-sticky-wa" href="https://wa.me/524921191702?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a></div>
-<a class="acm-float" href="https://wa.me/524921191702?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>
+<div class="acm-sticky" data-acm-sticky hidden><a class="acm-sticky-bar" href="/diagnostico/" data-cta="sticky-diagnostico">Haz tu diagnóstico y agenda</a><a class="acm-sticky-wa" href="https://wa.me/523330589227?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a></div>
+<a class="acm-float" href="https://wa.me/523330589227?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>
 {FOOTER}
 </body></html>
 '''
