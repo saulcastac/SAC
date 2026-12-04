@@ -37,10 +37,6 @@
       "destination": "/servicios/desarrollo-web.html"
     },
     {
-      "source": "/mapa-ia",
-      "destination": "/mapa-ia.html"
-    },
-    {
       "source": "/trabajo",
       "destination": "/trabajo.html"
     },
@@ -50,6 +46,16 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/mapa-ia",
+      "destination": "/servicios/acompanamiento-ia",
+      "permanent": false
+    },
+    {
+      "source": "/mapa-ia.html",
+      "destination": "/servicios/acompanamiento-ia",
+      "permanent": false
+    },
     {
       "source": "/:path(.*)",
       "has": [

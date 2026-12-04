@@ -62,7 +62,7 @@ for file in [ROOT/'index.html',ROOT/'gracias.html',ROOT/'privacidad.html',ROOT/'
    assert file.stem in forms[0]['data-service']
   assert len([a for tag,a in page.nodes if tag=='details'])>=4
 assert not config.get('buildCommand') and not config.get('installCommand') and config['outputDirectory']=='.'
-assert len(routes)==7 and routes['/direccion-ia']=='direccion-ia.html'
+assert len(routes)==6 and '/mapa-ia' not in routes and routes['/direccion-ia']=='direccion-ia.html'
 lp=pages['direccion-ia.html']
 assert any(a.get('name')=='robots' and 'noindex' in a.get('content','') for _,a in lp.nodes),'landing must be noindex'
 assert not any(a.get('rel')=='canonical' for _,a in lp.nodes)
@@ -93,4 +93,4 @@ assert sum(tag=='section' and a.get('id')=='direccion-ia' for tag,a in pages['in
 for path in ['/',*routes,'/privacidad.html','/gracias.html','/styles.css','/main.js','/analytics.js','/og-image.png','/sitemap.xml','/robots.txt']:
  with urlopen('http://127.0.0.1:8000'+path) as response:
   assert response.status==200,path
-print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 9 H2, anchors, prefilled WhatsApp by section, FAQPage, diagnostic CTA instead of a form); 8 pages; 7 clean routes; noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')
+print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 9 H2, anchors, prefilled WhatsApp by section, FAQPage, diagnostic CTA instead of a form); 8 pages; 6 clean routes (/mapa-ia redirects to acompañamiento); noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')
