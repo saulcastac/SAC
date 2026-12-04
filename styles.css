@@ -692,3 +692,4 @@ select:invalid{color:#6b766b}
 }
 @media(prefers-reduced-motion:reduce){.acm-sticky,.acm-float{transition:none}}
 .acm-page .acm-wa span,.acm-page .acm-ghost span{font-weight:700;font-size:inherit}
+.form-success{font-size:20px;line-height:1.45;font-weight:700;color:var(--ink);padding:28px 4px;outline:none}

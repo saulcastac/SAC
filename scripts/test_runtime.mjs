@@ -18,6 +18,7 @@ a.api.setConsent(true);assert.equal(a.events[0].event,'landing_view');assert.equ
 a.api.markSubmission('automatizacion-ia');assert.equal(a.events.at(-1).event,'contact_submit');assert.equal(a.store.size,1);
 const returned=analytics({enabled:true,path:'/gracias.html',store:a.store});returned.api.setConsent(true);assert.equal(returned.events.at(-1).event,'contact_completed');assert.equal(returned.store.size,0);returned.api.setConsent(true);assert.equal(returned.events.filter(x=>x.event==='contact_completed').length,1);
 const direct=analytics({enabled:true,path:'/gracias.html'});direct.api.setConsent(true);assert.equal(direct.events.filter(x=>x.event==='contact_completed').length,0);
+const inPage=analytics({enabled:true});inPage.api.setConsent(true);inPage.api.markCompleted('fractional-caio');assert.equal(inPage.events.at(-1).event,'contact_completed');assert.equal(inPage.events.at(-1).service,'fractional-caio');
 a.api.setConsent(false);const before=a.events.length;a.api.markSubmission('inicio');assert.equal(a.events.length,before);assert.equal(a.store.size,0);
 const blocked=analytics({enabled:true,store:{get(){throw Error('blocked')},set(){throw Error('blocked')},delete(){throw Error('blocked')}}});blocked.api.setConsent(true);blocked.api.markSubmission('inicio');
 const inputs=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(key=>[key,{value:''}]));
@@ -26,7 +27,7 @@ const document={documentElement:{classList:{add(){}}},querySelector:selector=>se
 const window={location:{search:'?utm_campaign=workshop&utm_source=meta'},addEventListener(){},SACAnalytics:{markSubmission:service=>assert.equal(service,'capacitacion-ia')}};
 vm.runInNewContext(read('main.js'),{document,window,URLSearchParams,URL,Date});assert.equal(inputs.utm_campaign.value,'workshop');assert.equal(inputs.utm_source.value,'meta');listeners.submit();
 document.getElementById=()=>null;vm.runInNewContext(read('main.js'),{document,window,URLSearchParams,URL,Date});
-console.log('PASS: disabled-by-default analytics; consent/revocation; no PII fields; campaign capture; no direct/repeated conversion; blocked storage; native form handler; missing page elements.');
+console.log('PASS: disabled-by-default analytics; consent/revocation; no PII fields; campaign capture; no direct/repeated conversion; in-page completion; blocked storage; native form handler; missing page elements.');
 // Meta bridge: consent granted → PageView once, ViewContent only for the CAIO offer, Lead only on completion.
 function pixel(stored='granted') {
   const handlers={}; const docHandlers={};

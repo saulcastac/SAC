@@ -462,7 +462,7 @@ def acomp_wa(label, placement, cls='button button-lime acm-wa'):
 def acomp_form():
  a = ACOMP
  utm = ''.join(f'<input type="hidden" name="{k}" value="">' for k in ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'])
- return f'''<form id="contact-form" class="acm-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="{a['service']}">
+ return f'''<form id="contact-form" class="acm-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="{a['service']}" data-ajax="https://formsubmit.co/ajax/saulcastac@gmail.com" data-success="Gracias. Te escribimos muy pronto por WhatsApp.">
 <input type="hidden" name="_subject" value="Nueva consulta — Acompañamiento en IA — SAC">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="{ORIGIN}/gracias.html?canal=whatsapp">
@@ -478,7 +478,7 @@ def acomp_form():
 <p class="form-note">SAC SA de CV, en Zapopan, Jalisco, usará tus datos para atender esta consulta. No incluyas datos sensibles. Contacto: <a href="mailto:saulcastac@gmail.com">saulcastac@gmail.com</a>.</p>
 <label class="privacy-consent"><input type="checkbox" name="consentimiento" value="Acepto el aviso de privacidad y el tratamiento para atender mi consulta" required><span>He leído el <a href="/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto el tratamiento de mis datos para atender mi consulta.</span></label>
 <button class="button button-dark acm-submit" type="submit">Quiero que me contacten</button>
-<p class="form-note" id="form-status" role="status">Al continuar, FormSubmit verificará el envío para protegernos del spam.</p>
+<p class="form-note" id="form-status" role="status"></p>
 </form>'''
 
 

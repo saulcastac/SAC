@@ -33,6 +33,11 @@
     } catch { /* A blocked browser store must never break contact. */ }
   };
   window.SACAnalytics = Object.freeze({
+    // In-page confirmation (AJAX forms): the submission was accepted, so it counts as completed.
+    markCompleted(originService) {
+      try { sessionStorage.removeItem(pendingKey); } catch { /* optional storage */ }
+      emit('contact_completed', { service: originService });
+    },
     setConsent(granted) {
       const changed = consent !== (granted === true);
       consent = granted === true;

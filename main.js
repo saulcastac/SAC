@@ -61,13 +61,47 @@ if (form) {
     const input = form.elements.namedItem(key);
     if (input) input.value = (campaign.get(key) || '').slice(0, 200);
   });
-  // Keep the native POST, validation and CAPTCHA. No preventDefault or AJAX.
-  form.addEventListener('submit', () => {
-    if (status) status.textContent = 'Continuando a la verificación segura de FormSubmit…';
-    window.SACAnalytics?.markSubmission(form.dataset.service || 'inicio');
+  // Forms marked data-ajax send in the background to FormSubmit's AJAX endpoint (no redirect, no
+  // CAPTCHA page) and show the thank-you message in place. Any failure falls back to the native POST.
+  // Other forms keep the native POST, validation and CAPTCHA.
+  const ajax = form.dataset.ajax;
+  let sending = false;
+  form.addEventListener('submit', event => {
+    const service = form.dataset.service || 'inicio';
+    window.SACAnalytics?.markSubmission(service);
+    if (!ajax || !window.fetch || !window.FormData) {
+      if (status) status.textContent = 'Continuando a la verificación segura de FormSubmit…';
+      return;
+    }
+    event.preventDefault();
+    if (sending) return;
+    sending = true;
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    if (status) status.textContent = 'Enviando…';
+    const done = () => {
+      window.SACAnalytics?.markCompleted?.(service);
+      const box = document.createElement('div');
+      box.className = 'form-success';
+      box.setAttribute('role', 'status');
+      box.tabIndex = -1;
+      box.textContent = form.dataset.success || 'Gracias. Te contactaremos muy pronto.';
+      form.replaceWith(box);
+      box.focus();
+    };
+    const fallback = () => { sending = false; HTMLFormElement.prototype.submit.call(form); };
+    const honey = form.elements.namedItem('_honey');
+    if (honey && honey.value) { done(); return; } // Bots get a fake success and nothing is sent.
+    const controller = 'AbortController' in window ? new AbortController() : null;
+    const timer = controller && setTimeout(() => controller.abort(), 15000);
+    fetch(ajax, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: controller?.signal })
+      .then(response => response.ok ? response.json() : Promise.reject(response.status))
+      .then(data => { if (String(data.success) === 'true') done(); else fallback(); })
+      .catch(fallback)
+      .finally(() => { if (timer) clearTimeout(timer); });
   });
   window.addEventListener('pageshow', () => {
-    if (status) status.textContent = 'Al continuar, FormSubmit verificará el envío para protegernos del spam.';
+    if (status && !ajax) status.textContent = 'Al continuar, FormSubmit verificará el envío para protegernos del spam.';
   });
 }
 // Preserve explicit campaign parameters when a visitor explores another service.
