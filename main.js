@@ -129,7 +129,7 @@ if (sticky && stickyHero && stickyContact && 'IntersectionObserver' in window) {
     const show = !seen.hero && !seen.contact;
     sticky.classList.toggle('is-visible', show);
     sticky.setAttribute('aria-hidden', String(!show));
-    sticky.querySelector('a')?.setAttribute('tabindex', show ? '0' : '-1');
+    sticky.querySelectorAll('a').forEach(link => link.setAttribute('tabindex', show ? '0' : '-1'));
   });
   stickyObserver.observe(stickyHero);
   stickyObserver.observe(stickyContact);
