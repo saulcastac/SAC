@@ -503,7 +503,7 @@ def render_acomp_service():
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><script src="/tracking.js" defer></script><script src="/analytics.js" defer></script><script src="/main.js" defer></script>
 {acomp_schema(faqs)}
 </head><body class="service-page acm-page" data-service="{a['service']}">
-{header(current=SERVICE_PATH, how='#piloto')}
+{header(current=SERVICE_PATH, how='#piloto', cta=('/diagnostico/', 'Haz tu diagnóstico'))}
 <main id="contenido">
 <section class="acm-hero theme-dark" id="acm-hero" aria-labelledby="hero-title"><div class="container acm-hero-inner">
 <nav class="service-breadcrumb acm-breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/#empezar">Servicios</a></nav>
@@ -562,11 +562,6 @@ def render_acomp_service():
 {acomp_wa('Pide tu propuesta por WhatsApp', 'inversion')}
 </div></section>
 
-<section class="acm-section acm-faq" aria-labelledby="faq-title"><div class="container acm-narrow">
-<h2 id="faq-title">Preguntas frecuentes</h2>
-<div class="service-faq">{faq_items}</div>
-</div></section>
-
 <section class="acm-section acm-contact" id="contacto" aria-labelledby="contact-title"><div class="container acm-narrow">
 <h2 id="contact-title">Hablemos de tu empresa</h2><p>{e(contact_text)}</p>
 <ol class="acm-contact-steps">{contact_steps}</ol>
@@ -575,9 +570,14 @@ def render_acomp_service():
 {acomp_wa('Escríbenos por WhatsApp', 'contacto', 'button acm-wa acm-wa-outline')}
 </div></section>
 
+<section class="acm-section acm-faq" aria-labelledby="faq-title"><div class="container acm-narrow">
+<h2 id="faq-title">Preguntas frecuentes</h2>
+<div class="service-faq">{faq_items}</div>
+</div></section>
+
 <aside class="container related-services acm-related" aria-labelledby="related-title"><p id="related-title">También te puede interesar</p><div>{related}</div></aside>
 </main>
-<div class="acm-sticky" data-acm-sticky hidden>{acomp_wa('Escríbenos por WhatsApp', 'sticky', 'acm-sticky-bar')}</div>
+<div class="acm-sticky" data-acm-sticky hidden><a class="acm-sticky-bar" href="/diagnostico/" data-cta="sticky-diagnostico">Haz tu diagnóstico y agenda</a><a class="acm-sticky-wa" href="https://wa.me/524921191702?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a></div>
 <a class="acm-float" href="https://wa.me/524921191702?text={quote(a['whatsapp_text'])}" target="_blank" rel="noopener noreferrer" data-whatsapp="sticky" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>
 {FOOTER}
 </body></html>
@@ -613,13 +613,13 @@ def render_caio_lp():
 '''
 
 
-def header(current='', how='#como-trabajamos'):
+def header(current='', how='#como-trabajamos', cta=('#contacto', 'Hablemos')):
  caio = f'<a href="{SERVICE_PATH}"{" aria-current=\"page\"" if current == SERVICE_PATH else ""}>Dirección de IA</a>'
  return f'''<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header" id="inicio"><div class="container nav-wrap">
 <a class="brand" href="/" aria-label="SAC, ir al inicio"><span>SAC<span class="brand-dot">.</span></span><span class="brand-sub">TECHNOLOGY<br>STUDIO</span></a>
 <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
-<nav class="nav" id="nav-menu" aria-label="Principal"><a href="/#empezar">Servicios</a><a href="/#casos">Casos</a>{caio}<a href="{how}">Cómo trabajamos</a><a class="nav-cta" href="#contacto" data-cta="header">Hablemos</a></nav>
+<nav class="nav" id="nav-menu" aria-label="Principal"><a href="/#empezar">Servicios</a><a href="/#casos">Casos</a>{caio}<a href="{how}">Cómo trabajamos</a><a class="nav-cta" href="{cta[0]}" data-cta="header">{e(cta[1])}</a></nav>
 </div></header>'''
 
 

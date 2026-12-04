@@ -701,3 +701,9 @@ select:invalid{color:#6b766b}
 .acm-page .acm-wa-outline{width:100%;margin-top:10px;background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .acm-page .acm-wa-outline:hover{background:#172117;color:#fff}
 @media(min-width:761px){.acm-page .acm-diag-cta,.acm-page .acm-wa-outline{width:auto;display:inline-flex}.acm-contact .acm-or{text-align:left}}
+.acm-sticky{display:flex;gap:8px}
+.acm-sticky .acm-sticky-bar{flex:1 1 auto;min-width:0}
+.acm-sticky-wa{flex:none;display:grid;place-items:center;width:50px;min-height:50px;border-radius:4px;background:#25d366;color:#fff}
+.acm-sticky-wa .acm-wa-icon{width:24px;height:24px}
+@media(min-width:761px){.acm-sticky{display:none}}
+.acm-sticky[hidden]{display:none}
