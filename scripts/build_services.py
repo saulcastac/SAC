@@ -36,7 +36,7 @@ SERVICES = [
  expectation='Acordamos participantes, objetivos, modalidad y materiales antes de empezar. Usamos ejemplos autorizados o anonimizados, sin exponer información sensible.', evidence=None,
  faqs=[('¿El equipo necesita conocimientos técnicos?','No. Adaptamos el taller al punto de partida de las personas y a sus responsabilidades. El objetivo es que puedan aplicar lo aprendido en su trabajo.'),('¿Enseñan una sola herramienta?','Seleccionamos herramientas según las tareas y el acceso que tenga tu empresa. También trabajamos criterios que sirven más allá de una plataforma.'),('¿Qué se lleva el equipo?','Ejercicios trabajados, recomendaciones de uso y materiales prácticos según el alcance acordado. Incluimos cómo revisar resultados y cuidar la información.'),('¿Qué duración y modalidad tiene?','Las definimos según los objetivos, el tamaño del grupo y el nivel de profundidad. La propuesta detalla sesiones, modalidad y herramientas o licencias necesarias.')],
  contact='¿Qué podría hacer mejor tu equipo con IA?', contact_text='Cuéntanos qué áreas participarían y qué tareas te gustaría que aprendieran a resolver.', placeholder='Por ejemplo: somos un equipo de ventas y queremos preparar mejores propuestas…'),
- dict(slug='acompanamiento-ia', name='Acompañamiento en IA', custom=True),
+ dict(slug='acompanamiento-ia', name='Dirección de IA', custom=True),
  dict(slug='desarrollo-web', name='Desarrollo web y software', title='Desarrollo web y software a medida | SAC',
  description='Sitios corporativos, páginas de captación, aplicaciones y plataformas internas diseñadas para las necesidades de tu negocio. Desarrollo a medida con SAC.',
  hero='Una buena idea necesita algo más que verse bien. <em>Necesita funcionar.</em>', intro='Diseñamos y construimos sitios, plataformas y herramientas a medida para conectar tu negocio con sus clientes y mejorar cómo trabaja tu equipo.', cta='Cuéntanos qué quieres construir', kicker='ESTRATEGIA. DISEÑO. SOFTWARE EN OPERACIÓN.',
@@ -188,10 +188,10 @@ CAIO = dict(
  contact_title='Hablemos de tu empresa.',
  contact_text='Cuéntanos qué te gustaría lograr con IA. Te respondemos por correo para agendar una conversación y, si tiene sentido, preparar una propuesta.',
  placeholder='Por ejemplo: queremos que el equipo de ventas use IA y definir qué automatizar primero…',
- home_eyebrow='SAC / FRACTIONAL CAIO',
+ home_eyebrow='SAC / DIRECCIÓN DE IA',
  home_h2=Raw('Tu empresa necesita avanzar con IA. <em>No necesariamente contratar a alguien de tiempo completo.</em>'),
- home_text='Nos integramos como tu dirección externa de inteligencia artificial. Encontramos oportunidades, acompañamos a tu equipo y damos continuidad a las mejoras que realmente importan.',
- home_cta='Conoce el acompañamiento mensual',
+ home_text='Nos integramos como tu dirección externa de inteligencia artificial. Encontramos oportunidades, acompañamos a tu equipo y damos continuidad a las mejoras que realmente importan. A esto se le conoce como Fractional CAIO.',
+ home_cta='Conoce la Dirección de IA',
  capabilities=['Prioridades tecnológicas claras.', 'Equipos que aprenden a utilizar IA.', 'Mejoras implementadas de manera progresiva.', 'Seguimiento de resultados.'],
 )
 CYCLE = ['Entender', 'Priorizar', 'Implementar', 'Medir', 'Mejorar']
@@ -214,7 +214,7 @@ def home_section():
  caps = ''.join(f'<li><span>0{i}</span>{e(c)}</li>' for i, c in enumerate(CAIO['capabilities'], 1))
  return f'''<section class="section caio-home" id="direccion-ia" aria-labelledby="caio-home-title">
       <div class="container">
-        <div class="section-top"><span class="section-label">05 / OTRA FORMA DE TRABAJAR</span><span class="tiny-index">PROYECTOS PUNTUALES · ACOMPAÑAMIENTO MENSUAL ↘</span></div>
+        <div class="section-top"><span class="section-label">05 / OTRA FORMA DE TRABAJAR</span><span class="tiny-index">PRIMER CICLO · DIRECCIÓN MENSUAL ↘</span></div>
         <div class="caio-home-grid">
           <div class="caio-home-copy">
             <p class="caio-eyebrow">{e(CAIO['home_eyebrow'])}</p>
@@ -345,22 +345,27 @@ FOOTER = '''<footer class="footer theme-dark"><div class="container footer-top">
 # ---------------------------------------------------------------------------
 ACOMP = dict(
  service='fractional-caio',  # identificador interno de medición (Pixel / FormSubmit), no se muestra
- title='Acompañamiento en IA para empresas | SAC Technology Studio',
+ title='Dirección de IA para empresas | SAC Technology Studio',
  description='Tú conoces tu negocio, nosotros la IA. Mejoramos ventas, administración y operación con IA. Ve una mejora funcionando en 4 semanas.',
  og_title='Tú conoces tu negocio. Nosotros, la IA.',
  og_image='/img/og-acompanamiento-ia.png',
- whatsapp_text='Hola, vi la página de Acompañamiento en IA de SAC y me gustaría saber cómo podrían ayudar a mi empresa.',
+ whatsapp_text='Hola, vi la página de Dirección de IA de SAC y me gustaría saber cómo podrían ayudar a mi empresa.',
  # Pendientes de confirmar con SAC (None = no se publica / se usa el texto alterno del documento).
  first_cycle_price='$12,470 MXN',  # se muestra «<precio> + IVA»
  quote_attribution='Equipo SAC',
  privacy_measure='Además, firmamos un acuerdo de confidencialidad con tu empresa.',
  call_minutes=None,  # la agenda del diagnóstico ofrece 30 min; alinear HubSpot y diagnostico.js antes de poner un número aquí
  # 1. Hero
- eyebrow='Acompañamiento mensual en IA para empresas',
+ eyebrow='Dirección de IA para empresas',
  h1='Tú conoces tu negocio. Nosotros, la IA.',
  sub1='Juntos encontramos dónde se te va el tiempo y el dinero en ventas, administración y operación, y lo mejoramos con inteligencia artificial.',
- sub2='Sin contratar a un director de IA de tiempo completo.',
- trust=['Una mejora funcionando en 4 semanas', 'Trabajamos con tu equipo y tus proveedores actuales', 'Tú decides si seguimos'],
+ sub2='Tu director de IA externo, sin contratarlo de tiempo completo.',
+ trust=['Empiezas con 4 semanas y una mejora funcionando', 'Trabajamos con tu equipo y tus proveedores actuales', 'Si te convence, seguimos cada mes'],
+ # 3b. Un servicio, dos etapas
+ stages_title='Cómo funciona: un servicio, dos etapas',
+ stages=[('1 · Primer ciclo', '4 semanas · precio fijo', 'Conocemos tu operación, elegimos juntos una mejora, la construimos, la ponemos a funcionar y medimos cuánto te ahorra. Así ves cómo trabajamos con resultados, no con promesas.'),
+         ('2 · Dirección mensual', 'Si decides seguir', 'Nos quedamos como tu dirección de IA: cada mes, prioridades claras y una nueva mejora funcionando.')],
+ stages_bridge='En la semana 4 te mostramos lo que se logró y lo que sigue, y te proponemos el plan mensual. Tú decides.',
  # 2. Dolores
  pains=['Pagas herramientas de IA que casi nadie en tu equipo usa.',
         'Sabes que hay procesos que se podrían automatizar, pero nunca hay tiempo de sentarse a verlo.',
@@ -388,12 +393,12 @@ ACOMP = dict(
  case_note='Este resultado vino de un proyecto de automatización. Además, el equipo de operación y administración empezó a usar IA en su trabajo diario.',
  case_quote='El verdadero cambio ocurre cuando las personas empiezan a encontrar y construir soluciones por sí mismas.',
  # 6. Primer ciclo
- cycle_title='Tu primer mes: una mejora funcionando en 4 semanas',
+ cycle_title='Etapa 1 · Tu primer ciclo: una mejora funcionando en 4 semanas',
  cycle_sub='Empezamos por una mejora concreta que puedas ver funcionando en un mes. Si te gusta, cada mes repetimos el ciclo con la siguiente.',
  weeks=[('Semana 1 · Entendemos', 'Conocemos tu operación, platicamos con tu equipo y elegimos juntos una mejora concreta.'),
         ('Semana 2 · Construimos', 'Desarrollamos la solución con las herramientas que mejor se adapten a tu empresa.'),
         ('Semana 3 · Implementamos', 'La ponemos en marcha y capacitamos a tu equipo para usarla en su día a día.'),
-        ('Semana 4 · Medimos y decides', 'Revisamos cuánto tiempo y dinero se ahorró. Con eso decides si seguimos con la siguiente mejora.')],
+        ('Semana 4 · Medimos, te mostramos lo que sigue y decides', 'Sesión de resultados: revisamos cuánto tiempo y dinero se ahorró, te mostramos las siguientes mejoras que vemos para tu empresa y te proponemos cómo seguir. Tú decides.')],
  cycle_after='Cada mes es un ciclo completo: una nueva mejora entendida, construida, implementada y medida.',
  monthly=['Sesiones con dirección: definimos prioridades contigo.',
           'Plan de IA actualizado: cada iniciativa con responsable, prioridad y resultado esperado.',
@@ -437,14 +442,15 @@ def acomp_faqs():
  diag = 'Sí. Haz nuestro diagnóstico de IA; toma unos 3 minutos y te da una primera idea de dónde puedes empezar.'
  return [
   ('¿Mi equipo necesita saber de tecnología?', 'No. Trabajamos con las tareas que tu equipo ya hace y capacitamos sobre su trabajo real, paso a paso.'),
+  ('¿Qué pasa después de las 4 semanas?', 'En la última semana revisamos juntos lo que se logró y cuánto te ahorró, te mostramos las siguientes mejoras que vemos para tu empresa y te proponemos un plan mensual. Si te convence, seguimos como tu dirección de IA. Si no, te quedas con la mejora funcionando y no hay obligación de continuar.'),
   ('¿Tengo que comprar software o sistemas nuevos?', 'No necesariamente. Primero aprovechamos lo que ya tienes. Si hace falta una herramienta nueva, te explicamos por qué y cuánto cuesta antes de decidir.'),
   ('¿Mi información está segura?', privacy),
   ('¿Qué pasa si al terminar el primer ciclo no me convence?', 'En la semana 4 revisamos juntos cuánto tiempo y dinero se ahorró. Tú decides si seguimos; no hay obligación de continuar después del primer ciclo.'),
-  ('¿En qué se diferencia de contratar un proyecto o un curso?', 'Un proyecto termina cuando se entrega y un curso cuando acaba la clase. El acompañamiento es mensual: priorizamos, implementamos, medimos y volvemos a empezar con la siguiente mejora.'),
+  ('¿En qué se diferencia de contratar un proyecto o un curso?', 'Un proyecto termina cuando se entrega y un curso cuando acaba la clase. La Dirección de IA es mensual: priorizamos, implementamos, medimos y volvemos a empezar con la siguiente mejora.'),
   ('¿Trabajan con mi equipo de sistemas y mis proveedores actuales?', 'Sí. No los reemplazamos: les damos dirección en IA y coordinamos lo que se construye.'),
-  ('¿El desarrollo de software es ilimitado?', 'No. El acompañamiento tiene capacidad y entregables definidos. Los desarrollos grandes se cotizan aparte.'),
+  ('¿El desarrollo de software es ilimitado?', 'No. La Dirección de IA tiene capacidad y entregables definidos. Los desarrollos grandes se cotizan aparte.'),
   ('¿Cuánto cuesta?', price),
-  ('¿Qué es un Fractional CAIO?', 'Es un director de IA (Chief AI Officer) de tiempo parcial. Tienes la dirección y el conocimiento de un experto en IA sin contratarlo de tiempo completo. Eso es lo que hacemos en SAC.'),
+  ('¿Qué es un Fractional CAIO?', 'Es el nombre en inglés de lo que hacemos: un director de IA (Chief AI Officer) que trabaja contigo por una parte del tiempo, en lugar de contratarlo de tiempo completo. Fija prioridades, coordina lo que se construye, capacita a tu equipo y mide resultados.'),
   ('¿Puedo empezar con algo gratis?', (diag, Raw(f'<p>{e(diag)}</p><p><a class="acm-inline-link" href="/diagnostico/">Haz el diagnóstico gratis <span aria-hidden="true">→</span></a></p>'))),
  ]
 
@@ -493,6 +499,7 @@ def render_acomp_service():
  invest_first = (f'<p class="acm-price">{e(price)} + IVA</p><p>{e(a["invest_first"])}</p>' if price else f'<p>{e(a["invest_first_alt"])}</p>')
  contact_text = a['contact_text'].format(minutes=a['call_minutes']) if a['call_minutes'] else a['contact_text_alt']
  contact_steps = ''.join(f'<li><span class="acm-step-num" aria-hidden="true">{i}</span><p>{e(t)}</p></li>' for i, t in enumerate(a['contact_steps'], 1))
+ stages = ''.join(f'<article class="acm-invest-card"><h3>{e(t)}</h3><p class="acm-stage-tag">{e(tag)}</p><p>{e(p)}</p></article>' for t, tag, p in a['stages'])
  faq_items = ''.join(faq_html(q, ans[1] if isinstance(ans, tuple) else ans) for q, ans in faqs)
  og_img = ORIGIN + a['og_image']
  return f'''<!doctype html>
@@ -511,7 +518,7 @@ def render_acomp_service():
 <h1 id="hero-title">{acomp_h1(a['h1'])}</h1>
 <p class="acm-sub">{e(a['sub1'])}</p>
 <p class="acm-sub2">{e(a['sub2'])}</p>
-<div class="acm-actions">{acomp_wa('Escríbenos por WhatsApp', 'hero')}<a class="button acm-ghost" href="#piloto" data-cta="hero-secundario">Así es tu primer mes <span aria-hidden="true">↓</span></a></div>
+<div class="acm-actions">{acomp_wa('Escríbenos por WhatsApp', 'hero')}<a class="button acm-ghost" href="#etapas" data-cta="hero-secundario">Así funciona <span aria-hidden="true">↓</span></a></div>
 <ul class="acm-trust">{trust}</ul>
 </div></section>
 
@@ -525,6 +532,12 @@ def render_acomp_service():
 <div class="acm-narrow"><h2 id="formula-title">{e(a['formula_title'])}</h2>
 <p class="acm-lead">{e(a['formula'][0])}</p><p>{e(a['formula'][1])}</p><p>{e(a['formula'][2])}</p></div>
 <ol class="acm-sum">{blocks}</ol>
+</div></section>
+
+<section class="acm-section acm-stages" id="etapas" aria-labelledby="stages-title"><div class="container">
+<div class="acm-narrow"><h2 id="stages-title">{e(a['stages_title'])}</h2></div>
+<div class="acm-invest-grid">{stages}</div>
+<p class="acm-after">{e(a['stages_bridge'])}</p>
 </div></section>
 
 <section class="acm-section acm-areas" aria-labelledby="areas-title"><div class="container">
@@ -545,7 +558,7 @@ def render_acomp_service():
 <p class="acm-section-sub">{e(a['cycle_sub'])}</p>
 <ol class="acm-timeline">{weeks}</ol>
 <p class="acm-after">{e(a['cycle_after'])}</p>
-<details class="acm-accordion"><summary>Qué recibes cada mes</summary><ol>{monthly}</ol></details>
+<details class="acm-accordion"><summary>Etapa 2 · Si seguimos: qué recibes cada mes</summary><ol>{monthly}</ol></details>
 <p class="acm-small">{e(a['cycle_note'])}</p>
 {acomp_wa('Quiero empezar mi primer ciclo', 'piloto')}
 </div></section>
@@ -558,8 +571,8 @@ def render_acomp_service():
 
 <section class="acm-section acm-invest" aria-labelledby="invest-title"><div class="container">
 <h2 id="invest-title">Inversión</h2>
-<div class="acm-invest-grid"><article class="acm-invest-card"><h3>Primer ciclo de 4 semanas</h3>{invest_first}</article><article class="acm-invest-card"><h3>Después, mes a mes</h3><p>{e(a['invest_monthly'])}</p></article></div>
-{acomp_wa('Pide tu propuesta por WhatsApp', 'inversion')}
+<div class="acm-invest-grid"><article class="acm-invest-card"><h3>Primer ciclo de 4 semanas</h3>{invest_first}</article><article class="acm-invest-card"><h3>Después: dirección mensual</h3><p>{e(a['invest_monthly'])}</p></article></div>
+{acomp_wa('Quiero empezar mi primer ciclo', 'inversion')}
 </div></section>
 
 <section class="acm-section acm-contact" id="contacto" aria-labelledby="contact-title"><div class="container acm-narrow">

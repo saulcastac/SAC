@@ -76,16 +76,16 @@ assert not re.search(r'\[[A-ZÁÉÍÓÚÑ ,.]{4,}\]',body),'placeholder [CORCHET
 assert '<table' not in acm,'no tables'
 faq=body[body.index('id="faq-title"'):body.index('acm-related')]
 assert body.count('Fractional CAIO')==1 and 'Fractional CAIO' in faq,'Fractional CAIO only in the FAQ'
-assert sum(tag=='h2' for tag,_ in ap.nodes)==9,'one H2 per section (2–10)'
-for anchor in ['piloto','contacto']:assert any(a.get('id')==anchor for _,a in ap.nodes),anchor
+assert sum(tag=='h2' for tag,_ in ap.nodes)==10,'one H2 per section (2–11)'
+for anchor in ['etapas','piloto','contacto']:assert any(a.get('id')==anchor for _,a in ap.nodes),anchor
 wa=[a for tag,a in ap.nodes if tag=='a' and 'wa.me' in a.get('href','')]
-assert len(wa)>=6 and all('?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Acompa%C3%B1amiento' in a['href'] for a in wa),'prefilled WhatsApp'
+assert len(wa)>=6 and all('?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Direcci%C3%B3n%20de%20IA' in a['href'] for a in wa),'prefilled WhatsApp'
 assert {a.get('data-whatsapp') for a in wa}=={'hero','piloto','inversion','contacto','sticky'},'WhatsApp placements'
 assert not any(tag=='form' for tag,_ in ap.nodes),'closing goes to the diagnostic, no form'
 for cta in ['contacto-diagnostico','sticky-diagnostico','header']:assert any(tag=='a' and a.get('href')=='/diagnostico/' and a.get('data-cta')==cta for tag,a in ap.nodes),cta
 assert acm.index('id="contacto"')<acm.index('id="faq-title"'),'diagnostic section before the FAQ'
 schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',acm,re.S).group(1))
-assert schema['@type']=='FAQPage' and len(schema['mainEntity'])==10
+assert schema['@type']=='FAQPage' and len(schema['mainEntity'])==11
 from html import unescape
 assert [q['name'] for q in schema['mainEntity']]==[unescape(x) for x in re.findall(r'<summary>(.*?)</summary>',faq)],'FAQPage matches visible FAQ'
 sitemap=(ROOT/'sitemap.xml').read_text();ET.parse(ROOT/'sitemap.xml')
@@ -94,4 +94,4 @@ assert sum(tag=='section' and a.get('id')=='direccion-ia' for tag,a in pages['in
 for path in ['/',*routes,'/privacidad.html','/gracias.html','/styles.css','/main.js','/analytics.js','/og-image.png','/sitemap.xml','/robots.txt']:
  with urlopen('http://127.0.0.1:8000'+path) as response:
   assert response.status==200,path
-print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 9 H2, anchors, prefilled WhatsApp by section, FAQPage, diagnostic CTA before the FAQ, in the header and the sticky bar); 8 pages; 6 clean routes (/mapa-ia redirects to acompañamiento); noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')
+print('PASS: acompañamiento copy rules (no placeholders, no tables, CAIO only in FAQ, 10 H2, anchors, prefilled WhatsApp by section, FAQPage, diagnostic CTA before the FAQ, in the header and the sticky bar); 8 pages; 6 clean routes (/mapa-ia redirects to acompañamiento); noindex campaign landing; internal links/anchors/assets; metadata; native forms; sitemap; HTTP resources; buildless Vercel configuration.')
