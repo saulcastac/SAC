@@ -62,7 +62,7 @@ for file in [ROOT/'index.html',ROOT/'gracias.html',ROOT/'privacidad.html',ROOT/'
    assert file.stem in forms[0]['data-service']
   assert len([a for tag,a in page.nodes if tag=='details'])>=4
 assert not config.get('buildCommand') and not config.get('installCommand') and config['outputDirectory']=='.'
-assert len(routes)==6 and '/mapa-ia' not in routes and routes['/direccion-ia']=='direccion-ia.html'
+assert len(routes)==7 and routes.get('/attendia')=='attendia.html' and '/mapa-ia' not in routes and routes['/direccion-ia']=='direccion-ia.html'
 lp=pages['direccion-ia.html']
 assert any(a.get('name')=='robots' and 'noindex' in a.get('content','') for _,a in lp.nodes),'landing must be noindex'
 assert not any(a.get('rel')=='canonical' for _,a in lp.nodes)

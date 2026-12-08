@@ -43,6 +43,10 @@
     {
       "source": "/direccion-ia",
       "destination": "/direccion-ia.html"
+    },
+    {
+      "source": "/attendia",
+      "destination": "/attendia.html"
     }
   ],
   "redirects": [
