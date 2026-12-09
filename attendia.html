@@ -1,100 +1,306 @@
 <!doctype html>
 <html lang="es-MX"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101312">
-<title>Attendia · Registro electrónico de jornada laboral desde el celular | SAC</title><meta name="description" content="Desde el 1 de enero de 2027 el registro electrónico de jornada es obligatorio en México. Attendia pone el checador en el celular de tu equipo, con GPS, QR o selfie. Desde $499 al mes.">
+<title>Attendia · Registro electrónico de jornada laboral desde el celular | SAC</title><meta name="description" content="Desde el 1 de enero de 2027 el registro electrónico de jornada es obligatorio en México. Attendia pone el checador en el celular de tu equipo, con GPS, QR, selfie o lector de huella digital. Desde $499 al mes.">
 <link rel="canonical" href="https://saacstudio.com/attendia">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="SAC Technology Studio"><meta property="og:url" content="https://saacstudio.com/attendia"><meta property="og:title" content="Attendia · Registro electrónico de jornada desde el celular"><meta property="og:description" content="El checador va en el celular de tu equipo. Cada registro con folio y evidencia. Desde $499 al mes."><meta property="og:image" content="https://saacstudio.com/img/attendia/01.png"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="¿Tu empresa ya registra la jornada electrónicamente?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saacstudio.com/img/attendia/01.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="SAC Technology Studio"><meta property="og:url" content="https://saacstudio.com/attendia"><meta property="og:title" content="Attendia · Registro electrónico de jornada desde el celular"><meta property="og:description" content="El checador va en el celular de tu equipo, o en un lector de huella. Cada registro con folio y evidencia. Desde $499 al mes."><meta property="og:image" content="https://saacstudio.com/img/attendia/01.png"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="¿Tu empresa ya registra la jornada electrónicamente?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saacstudio.com/img/attendia/01.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><script src="/tracking.js" defer></script><script src="/analytics.js" defer></script><script src="/main.js" defer></script>
 <style>
-  .at-ticket{background:#fff;color:#101312;border:3px solid #101312;border-radius:18px;box-shadow:10px 10px 0 #a4f47b;padding:24px 26px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:340px;transform:rotate(-2deg);margin-top:28px}
-  .at-ticket small{display:flex;justify-content:space-between;opacity:.55;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
-  .at-ticket b{display:block;font-size:56px;line-height:1.05;margin:8px 0 10px}
-  .at-ticket p{display:flex;justify-content:space-between;margin:4px 0;font-size:14px}
+  .at{--lime:#a4f47b;--coal:#101312;--paper:#f5f5ef}
+  .at section{position:relative;overflow:hidden}
+  .at .container{position:relative;z-index:1}
+  .at-shape{position:absolute;pointer-events:none;z-index:0}
+  .at-ring{border:2px solid rgba(164,244,123,.35);border-radius:50%}
+  .at-disc{background:var(--lime);border-radius:50%}
+  .at-sq{border:2px solid var(--lime);border-radius:22px}
+  .at-dots{background-image:radial-gradient(rgba(164,244,123,.35) 1.6px,transparent 1.7px);background-size:22px 22px}
+  .at-dots-ink{background-image:radial-gradient(rgba(16,19,18,.16) 1.6px,transparent 1.7px);background-size:22px 22px}
+  @keyframes at-float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+  @keyframes at-spin{to{transform:rotate(360deg)}}
+  @keyframes at-scan{0%,100%{transform:translateY(-36px);opacity:0}15%,85%{opacity:1}50%{transform:translateY(36px)}}
+
+  /* hero */
+  .at-hero .h-ring1{width:560px;height:560px;right:-180px;top:-200px}
+  .at-hero .h-ring2{width:360px;height:360px;right:-80px;top:-100px;border-style:dashed;animation:at-spin 60s linear infinite}
+  .at-hero .h-dots{width:260px;height:200px;left:-40px;bottom:30px}
+  .at-hero .h-disc{width:18px;height:18px;left:46%;top:120px;animation:at-float 6s ease-in-out infinite}
+  .at-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .at-chips li{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(245,245,239,.22);border-radius:999px;padding:7px 13px 7px 10px;font-size:14px;color:#e6ece3;background:rgba(255,255,255,.03)}
+  .at-chips li.is-new{border-color:var(--lime);color:var(--lime)}
+  .at-chips svg{width:17px;height:17px;flex:none}
+  .at-visual{position:relative;margin-top:34px;height:250px;max-width:440px}
+  .at-ticket{position:absolute;left:0;top:10px;background:#fff;color:var(--coal);border:3px solid var(--coal);border-radius:18px;box-shadow:10px 10px 0 var(--lime);padding:20px 22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;width:250px;--r:-3deg;transform:rotate(-3deg);animation:at-float 7s ease-in-out infinite;z-index:2}
+  .at-ticket small{display:flex;justify-content:space-between;opacity:.55;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+  .at-ticket b{display:block;font-size:46px;line-height:1.05;margin:6px 0 8px}
+  .at-ticket p{display:flex;justify-content:space-between;margin:3px 0;font-size:13px}
   .at-ticket p span:first-child{opacity:.55}
-  .at-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
-  .at-facts article{border:2px solid rgba(16,19,18,.14);border-radius:18px;padding:24px}
-  .at-facts strong{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em;margin-bottom:8px}
-  .at-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:32px}
-  .at-feat article{border:2px solid rgba(245,245,239,.16);border-radius:18px;padding:24px}
-  .at-feat h3{margin:0 0 8px}
-  .at-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
-  .at-prices article{border:2px solid #101312;border-radius:18px;padding:24px;background:#fff}
-  .at-prices article.is-lead{background:#a4f47b}
-  .at-prices .at-cap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;opacity:.65}
-  .at-prices .at-amt{display:block;font-size:44px;font-weight:900;letter-spacing:-.04em;margin-top:14px}
-  .at-prices .at-amt small{font-size:15px;font-weight:600;letter-spacing:0;opacity:.65}
-  .at-facts strong,.at-feat h3{overflow-wrap:break-word;hyphens:auto}
-  .at-legal{font-size:14px;opacity:.65;margin-top:18px}
+  .at-fp-badge{position:absolute;left:220px;top:96px;width:150px;height:150px;border-radius:50%;background:var(--coal);border:3px solid var(--lime);display:grid;place-items:center;--r:4deg;animation:at-float 8s ease-in-out infinite .8s;z-index:1;overflow:hidden}
+  .at-fp-badge svg{width:84px;height:84px;color:var(--lime)}
+  .at-fp-badge:after{content:"";position:absolute;left:18%;right:18%;top:50%;height:3px;background:var(--lime);box-shadow:0 0 14px var(--lime);border-radius:3px;animation:at-scan 3.2s ease-in-out infinite}
+  .at-fp-badge span{position:absolute;bottom:16px;font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--lime);background:var(--coal);padding:3px 6px;border-radius:4px}
+
+  /* form */
+  .at-form .contact-form-top strong{font-size:22px}
+  .at-form form{display:grid;gap:0}
+  .at-form .at-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px;border:0;padding:0}
+  .at-form .at-sizes legend{padding:0;margin-bottom:8px;font-weight:600;font-size:15px}
+  .at-form .at-sizes label{margin:0;position:relative}
+  .at-form .at-sizes input{position:absolute;opacity:0;width:1px;height:1px}
+  .at-form .at-sizes span{display:block;text-align:center;border:2px solid #d9dbd5;border-radius:12px;padding:12px 4px;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+  .at-form .at-sizes input:checked+span{border-color:var(--coal);background:var(--lime)}
+  .at-form .at-sizes input:focus-visible+span{outline:3px solid var(--coal);outline-offset:2px}
+  .at-form .button{width:100%;justify-content:center;margin-top:4px}
+  .at-form .at-trust{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#5d635f}
+  .at-form .at-trust li:before{content:"✓ ";color:#3d6b2c;font-weight:700}
+  .at-form .form-note{font-size:12px;line-height:1.5}
+
+  /* countdown band */
+  .at-band{background:var(--lime);color:var(--coal);padding:22px 0}
+  .at-band .container{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+  .at-band b{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;line-height:1;background:var(--coal);color:var(--lime);border-radius:14px;padding:6px 16px;font-variant-numeric:tabular-nums}
+  .at-band p{margin:0;font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.02em}
+
+  /* facts */
+  .at-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+  .at-facts article{position:relative;border:2px solid var(--coal);border-radius:22px;padding:28px 24px 24px;background:#fff;overflow:hidden}
+  .at-facts article:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-46px;top:-46px;background:var(--lime);opacity:.55}
+  .at-facts article.is-alert{background:var(--coal);color:var(--paper)}
+  .at-facts article.is-alert:after{opacity:1}
+  .at-facts article.is-alert p{color:#cfd8cc}
+  .at-num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--coal);color:var(--lime);font:800 15px/1 ui-monospace,Menlo,Consolas,monospace;margin-bottom:18px}
+  .is-alert .at-num{background:var(--lime);color:var(--coal)}
+  .at-facts strong{position:relative;z-index:1;display:block;font-size:clamp(26px,2.6vw,36px);line-height:1.05;letter-spacing:-.03em;margin-bottom:10px}
+  .at-facts p{position:relative;z-index:1;margin:0}
+  .at-legal{font-size:14px;opacity:.7;margin-top:20px;max-width:780px}
+  .at-law .l-dots{width:240px;height:240px;right:-30px;top:40px}
+
+  /* methods */
+  .at-methods-sec{background:var(--paper)}
+  .at-methods-sec .m-ring{width:420px;height:420px;left:-180px;bottom:-200px;border-color:rgba(16,19,18,.12)}
+  .at-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+  .at-methods article{border:2px solid rgba(16,19,18,.14);border-radius:20px;padding:22px;background:#fff}
+  .at-methods h3{margin:14px 0 6px;font-size:20px}
+  .at-methods p{margin:0;font-size:15px;line-height:1.5;color:#4a504c}
+  .at-ico{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--lime);color:var(--coal)}
+  .at-ico svg{width:26px;height:26px}
+  .at-fp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;margin-top:18px;background:var(--coal);color:var(--paper);border-radius:28px;padding:40px;position:relative;overflow:hidden}
+  .at-fp .f-ring{width:380px;height:380px;right:-120px;top:-120px}
+  .at-fp .f-dots{width:200px;height:140px;left:30%;bottom:-30px}
+  .at-tag{display:inline-block;background:var(--lime);color:var(--coal);font:800 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+  .at-fp h3{font-size:clamp(28px,3.2vw,44px);line-height:1.04;letter-spacing:-.04em;margin:16px 0 14px}
+  .at-fp h3 em{font-style:normal;color:var(--lime)}
+  .at-fp p{color:#cfd8cc;font-size:17px;line-height:1.6;margin:0 0 12px}
+  .at-fp ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+  .at-fp li{position:relative;padding-left:28px;color:#e6ece3}
+  .at-fp li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:800}
+  .at-fp-art{position:relative;display:grid;place-items:center;min-height:280px}
+  .at-reader{position:relative;width:210px;height:250px;border-radius:34px;background:#1b211e;border:3px solid #2c3530;box-shadow:12px 12px 0 var(--lime);display:grid;place-items:center;z-index:1}
+  .at-reader:before{content:"";position:absolute;top:18px;left:50%;width:46px;height:6px;margin-left:-23px;border-radius:6px;background:#2c3530}
+  .at-reader-pad{position:relative;width:128px;height:150px;border-radius:26px;background:#0c0f0e;border:2px solid rgba(164,244,123,.45);display:grid;place-items:center;overflow:hidden;margin-top:14px}
+  .at-reader-pad svg{width:92px;height:92px;color:var(--lime)}
+  .at-reader-pad:after{content:"";position:absolute;left:12px;right:12px;top:50%;height:3px;border-radius:3px;background:var(--lime);box-shadow:0 0 16px var(--lime);animation:at-scan 3.2s ease-in-out infinite}
+  .at-reader-led{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font:700 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--lime)}
+  .at-fp-art .at-ticket{position:absolute;left:auto;right:-6px;top:auto;bottom:6px;width:180px;padding:12px 14px;box-shadow:6px 6px 0 var(--lime);--r:5deg;transform:rotate(5deg);z-index:2}
+  .at-fp-art .at-ticket b{font-size:30px;margin:4px 0}
+  .at-fp-art .at-ticket p{font-size:11px}
+
+  /* features */
+  .at-feat-sec .x-ring{width:520px;height:520px;left:-260px;top:-160px}
+  .at-feat-sec .x-sq{width:120px;height:120px;right:6%;bottom:60px;--r:14deg;transform:rotate(14deg);animation:at-float 9s ease-in-out infinite;opacity:.5}
+  .at-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+  .at-feat article{border:2px solid rgba(245,245,239,.14);border-radius:20px;padding:24px;background:rgba(255,255,255,.025);transition:border-color .2s,transform .2s}
+  .at-feat article:hover{border-color:var(--lime);transform:translateY(-3px)}
+  .at-feat .at-ico{width:46px;height:46px;border-radius:14px;background:rgba(164,244,123,.12);color:var(--lime);border:1.5px solid rgba(164,244,123,.4)}
+  .at-feat .at-ico svg{width:22px;height:22px}
+  .at-feat h3{margin:16px 0 8px}
+  .at-feat p{margin:0}
+
+  /* steps */
+  .at-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;list-style:none;padding:0;counter-reset:s;position:relative}
+  .at-steps:before{content:"";position:absolute;left:8%;right:8%;top:32px;border-top:3px dashed rgba(16,19,18,.2);z-index:0}
+  .at-steps li{position:relative;z-index:1;text-align:center;padding:0 10px}
+  .at-steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--lime);border:3px solid var(--coal);font-size:26px;font-weight:900}
+  .at-steps h3{margin:0 0 6px;font-size:20px}
+  .at-steps p{margin:0;color:#4a504c}
+  .at-steps-sec .s-dots{width:220px;height:160px;left:-20px;top:30px}
+
+  /* prices */
+  .at-prices-sec{background:var(--paper)}
+  .at-prices-sec .p-disc{width:300px;height:300px;right:-120px;top:-110px;opacity:.5}
+  .at-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+  .at-prices article{position:relative;border:2px solid var(--coal);border-radius:22px;padding:24px;background:#fff;transition:transform .2s,box-shadow .2s}
+  .at-prices article:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--coal)}
+  .at-prices article.is-lead{background:var(--lime)}
+  .at-prices h3{margin:0 0 4px}
+  .at-prices .at-cap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;opacity:.7}
+  .at-prices .at-amt{display:block;font-size:42px;font-weight:900;letter-spacing:-.04em;margin-top:14px}
+  .at-prices .at-amt small{font-size:14px;font-weight:600;letter-spacing:0;opacity:.65}
+  .at-prices .at-pill{position:absolute;top:-12px;right:16px;background:var(--coal);color:var(--lime);font:800 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:6px}
+  .at-facts strong,.at-feat h3,.at-methods h3{overflow-wrap:break-word;hyphens:auto}
+
+  /* close */
+  .at .caio-lp-close{position:relative;overflow:hidden}
+  .at .c-ring{width:460px;height:460px;right:-140px;bottom:-240px;border-color:rgba(16,19,18,.22)}
+  .at .c-ring2{width:300px;height:300px;right:-60px;bottom:-160px;border-color:rgba(16,19,18,.22);border-style:dashed;animation:at-spin 70s linear infinite}
+
+  @media (prefers-reduced-motion:reduce){.at *,.at *:before,.at *:after{animation:none!important;transition:none!important}}
+  @media (max-width:1100px){.at-methods{grid-template-columns:repeat(2,minmax(0,1fr))}.at-prices{grid-template-columns:repeat(2,minmax(0,1fr))}.at-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1000px){.at-visual{display:none}.at-hero .h-disc{display:none}}
+  @media (max-width:860px){.at-facts{grid-template-columns:minmax(0,1fr)}.at-fp{grid-template-columns:minmax(0,1fr);padding:28px 22px}.at-fp-art{min-height:250px}.at-steps{grid-template-columns:minmax(0,1fr);gap:22px;text-align:left}.at-steps:before{left:31px;right:auto;top:20px;bottom:20px;border-top:0;border-left:3px dashed rgba(16,19,18,.2)}.at-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;text-align:left;padding:0}.at-steps li:before{grid-row:1/3;margin:0}.at-steps h3{align-self:end}}
+  @media (max-width:760px){
+    .at-hero .h-ring1{width:340px;height:340px;right:-170px;top:-120px}
+    .at-hero .h-ring2{width:220px;height:220px;right:-110px;top:-60px}
+    .at-hero .h-dots{display:none}
+    .at-chips li{font-size:13px;padding:6px 11px 6px 9px}
+    .at-feat{grid-template-columns:minmax(0,1fr);gap:12px}
+    .at-feat article{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:start;padding:18px}
+    .at-feat .at-ico{grid-row:1/3}
+    .at-feat h3{margin:2px 0 4px;font-size:18px}
+    .at-feat p{font-size:15px}
+    .at-form .contact-form-top{flex-direction:column;align-items:flex-start;gap:6px}
+    .at-form .contact-form-top strong{font-size:21px}
+    .at-methods{grid-template-columns:minmax(0,1fr)}
+    .at-methods article{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:start;padding:18px}
+    .at-methods .at-ico{grid-row:1/3}
+    .at-methods h3{margin:2px 0 4px;font-size:18px}
+    .at-prices{grid-template-columns:minmax(0,1fr)}
+    .at-prices article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:18px 20px}
+    .at-prices .at-amt{grid-row:1/3;grid-column:2;margin:0;font-size:32px;text-align:right}
+    .at-prices .at-amt small{display:block;font-size:12px}
+    .at-prices article:hover{transform:none;box-shadow:none}
+    .at-law .l-dots,.at-steps-sec .s-dots{display:none}
+    .at-feat-sec .x-sq{display:none}
+    .at-reader{width:180px;height:216px}
+    .at-reader-pad{width:110px;height:128px}
+    .at-fp-art .at-ticket{right:0;width:160px}
+    .at-band .container{gap:10px}
+    .at-form .at-sizes span{padding:12px 2px;font-size:14px}
+  }
 </style>
-</head><body class="service-page caio-page caio-lp" data-service="attendia">
+</head><body class="service-page caio-page caio-lp at" data-service="attendia">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+  <symbol id="i-selfie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5a5 5 0 0 1 9 0"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 5.2A8 8 0 0 1 20 11v1.5"/><path d="M4.2 9A8 8 0 0 0 4 11c0 2.2.5 4.2 1.4 6"/><path d="M8 20.4A12 12 0 0 1 7 15v-4a5 5 0 0 1 10 0v1"/><path d="M17 15.5c0 1.8-.3 3.5-.8 5"/><path d="M12 11v3.5c0 2.6.6 5 1.6 7"/><path d="M9.6 22a14 14 0 0 1-.6-4"/><path d="M19.8 16c-.1 1.2-.3 2.4-.6 3.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+</svg>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header lp-header" id="inicio"><div class="container nav-wrap"><a class="brand" href="/" aria-label="SAC, ir al inicio"><span>SAC<span class="brand-dot">.</span></span><span class="brand-sub">TECHNOLOGY<br>STUDIO</span></a><a class="nav-cta" href="#contacto" data-cta="header">Quiero ver Attendia</a></div></header>
 <main id="contenido">
-<section class="service-hero theme-dark caio-hero caio-lp-hero" aria-labelledby="hero-title"><div class="container">
+<section class="service-hero theme-dark caio-hero caio-lp-hero at-hero" aria-labelledby="hero-title">
+<span class="at-shape at-ring h-ring1" aria-hidden="true"></span><span class="at-shape at-ring h-ring2" aria-hidden="true"></span><span class="at-shape at-dots h-dots" aria-hidden="true"></span><span class="at-shape at-disc h-disc" aria-hidden="true"></span>
+<div class="container">
 <div class="caio-lp-grid"><div class="service-hero-copy"><p class="eyebrow">ATTENDIA · REGISTRO ELECTRÓNICO DE JORNADA</p><h1 id="hero-title">Desde el 1 de enero, registrar la jornada es obligatorio. <em>El checador va en el celular de tu equipo.</em></h1>
-<p class="service-intro">Entradas, salidas y descansos desde el celular, validados con GPS, QR o selfie. Cada registro queda con folio y evidencia. Sin comprar hardware.</p>
+<p class="service-intro">Entradas, salidas y descansos desde el celular, o con un lector de huella digital en la entrada. Cada registro queda con folio y evidencia.</p>
+<ul class="at-chips" aria-label="Formas de checar">
+<li><svg aria-hidden="true"><use href="#i-phone"/></svg>Celular</li>
+<li><svg aria-hidden="true"><use href="#i-pin"/></svg>GPS</li>
+<li><svg aria-hidden="true"><use href="#i-qr"/></svg>QR</li>
+<li><svg aria-hidden="true"><use href="#i-selfie"/></svg>Selfie</li>
+<li class="is-new"><svg aria-hidden="true"><use href="#i-finger"/></svg>Lector de huella</li>
+</ul>
 <p class="caio-pilot-line"><strong>Desde $499 al mes + IVA.</strong> Te lo enseñamos en 15 minutos.</p>
 <div class="caio-hero-actions"><a class="button button-lime caio-lp-jump" href="#contacto" data-cta="hero">Quiero ver Attendia <span aria-hidden="true">↓</span></a><a class="text-link light-link" href="https://wa.me/523330589227?text=Hola%2C%20quiero%20ver%20Attendia%20(registro%20de%20jornada)." target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a></div>
-<div class="at-ticket" aria-hidden="true"><small><span>Entrada</span><span>✓ GPS</span></small><b>08:57</b><p><span>Folio</span><span>AT-004821</span></p><p><span>Trabajador</span><span>Confirmó</span></p></div></div>
-<div class="contact-form-wrap caio-lp-form" id="contacto"><div class="contact-form-top"><strong>Agenda tu demo de 15 min.</strong><span>TE CONTACTAMOS</span></div><form id="contact-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="attendia">
+<div class="at-visual" aria-hidden="true">
+<div class="at-ticket"><small><span>Entrada</span><span>✓ GPS</span></small><b>08:57</b><p><span>Folio</span><span>AT-004821</span></p><p><span>Trabajador</span><span>Confirmó</span></p></div>
+<div class="at-fp-badge"><svg><use href="#i-finger"/></svg><span>HUELLA OK</span></div>
+</div></div>
+<div class="contact-form-wrap caio-lp-form at-form" id="contacto"><div class="contact-form-top"><strong>Agenda tu demo de 15 min.</strong><span>TE ESCRIBIMOS POR WHATSAPP</span></div><form id="contact-form" action="https://formsubmit.co/saulcastac@gmail.com" method="POST" data-service="attendia" data-ajax="https://formsubmit.co/ajax/saulcastac@gmail.com" data-success="¡Listo! Te escribimos por WhatsApp muy pronto para agendar tu demo de 15 minutos.">
 <input type="hidden" name="_subject" value="Nuevo lead — Attendia (registro de jornada) — SAC">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" value="https://saacstudio.com/gracias.html">
 <input type="hidden" name="servicio_origen" value="attendia">
 <input type="hidden" name="landing_origen" value="/attendia">
 <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value="">
 <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label for="contact-name">Tu nombre</label><input id="contact-name" name="nombre" autocomplete="name" required maxlength="100">
-<label for="contact-company">Empresa</label><input id="contact-company" name="empresa" autocomplete="organization" required maxlength="120">
-<label for="contact-email">Correo</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder="nombre@empresa.com">
-<div class="caio-form-row"><div><label for="contact-phone">WhatsApp</label><input id="contact-phone" name="whatsapp" type="tel" autocomplete="tel" required maxlength="20" placeholder="33 1234 5678"></div>
-<div><label for="contact-size">Empleados</label><select id="contact-size" name="empleados" required><option value="" disabled selected>Selecciona</option><option>Hasta 15</option><option>16–30</option><option>31–50</option><option>51–100</option><option>Más de 100</option></select></div></div>
-<label for="contact-message">¿Cómo registran hoy la asistencia? (opcional)</label><textarea id="contact-message" name="mensaje" maxlength="1500" rows="2" placeholder="Libreta, Excel, reloj checador, nada…"></textarea>
-<p class="form-note">SAC SA de CV, en Zapopan, Jalisco, usará tus datos para atender esta solicitud. No incluyas datos sensibles. Contacto: <a href="mailto:saulcastac@gmail.com">saulcastac@gmail.com</a>.</p>
-<label class="privacy-consent"><input type="checkbox" name="consentimiento" value="Acepto el aviso de privacidad y el tratamiento para atender mi solicitud" required><span>He leído el <a href="/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto el tratamiento de mis datos para atender mi solicitud.</span></label>
-<button class="button button-dark" type="submit">Agendar demo <span aria-hidden="true">↗</span></button>
-<p class="form-note" id="form-status" role="status">Al continuar, FormSubmit verificará el envío para protegernos del spam.</p>
+<label for="contact-name">Tu nombre</label><input id="contact-name" name="nombre" autocomplete="name" required maxlength="100" placeholder="Nombre y apellido">
+<label for="contact-phone">WhatsApp</label><input id="contact-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="33 1234 5678">
+<fieldset class="at-sizes"><legend>¿Cuántas personas registran jornada?</legend>
+<label><input type="radio" name="empleados" value="Hasta 15" required><span>Hasta 15</span></label>
+<label><input type="radio" name="empleados" value="16–50"><span>16–50</span></label>
+<label><input type="radio" name="empleados" value="Más de 50"><span>Más de 50</span></label>
+</fieldset>
+<button class="button button-dark" type="submit">Quiero mi demo <span aria-hidden="true">↗</span></button>
+<ul class="at-trust"><li>Sin compromiso</li><li>15 minutos</li><li>Sin tarjeta</li></ul>
+<p class="form-note" id="form-status" role="status">Al enviar aceptas el <a href="/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. SAC SA de CV usará tus datos solo para contactarte sobre Attendia.</p>
 </form></div></div>
 </div></section>
 
-<section class="service-section" aria-labelledby="ley-title"><div class="container"><div class="service-heading"><span class="section-label">LO QUE CAMBIA EN ENERO</span><h2 id="ley-title">La reforma a la Ley Federal del Trabajo, <em>en 3 datos.</em></h2><p>Reforma publicada en el DOF el 1 de mayo de 2026 (art. 132, fracción XXXIV de la LFT).</p></div>
+<div class="at-band" role="note"><div class="container"><b id="at-days">24</b><p id="at-days-text">días para que el registro electrónico de jornada sea obligatorio.</p></div></div>
+
+<section class="service-section at-law" aria-labelledby="ley-title"><span class="at-shape at-dots-ink l-dots" aria-hidden="true"></span><div class="container"><div class="service-heading"><span class="section-label">LO QUE CAMBIA EN ENERO</span><h2 id="ley-title">La reforma a la Ley Federal del Trabajo, <em>en 3 datos.</em></h2><p>Reforma publicada en el DOF el 1 de mayo de 2026 (art. 132, fracción XXXIV de la LFT).</p></div>
 <div class="at-facts">
-<article><strong>Registro electrónico obligatorio</strong><p>Desde el 1 de enero de 2027, entradas, salidas y descansos de cada persona.</p></article>
-<article><strong>Jornada de 46 horas</strong><p>La jornada máxima baja en 2027 y seguirá bajando hasta 40 horas en 2030, sin reducir sueldos.</p></article>
-<article><strong>Multas de 250 a 5,000 UMAs</strong><p>Aproximadamente entre $29 mil y $587 mil pesos con la UMA 2026.</p></article>
+<article><span class="at-num">01</span><strong>Registro electrónico obligatorio</strong><p>Desde el 1 de enero de 2027, entradas, salidas y descansos de cada persona.</p></article>
+<article><span class="at-num">02</span><strong>Jornada de 46 horas</strong><p>La jornada máxima baja en 2027 y seguirá bajando hasta 40 horas en 2030, sin reducir sueldos.</p></article>
+<article class="is-alert"><span class="at-num">03</span><strong>Multas de 250 a 5,000 UMAs</strong><p>Aproximadamente entre $29 mil y $587 mil pesos con la UMA 2026.</p></article>
 </div>
 <p class="at-legal">La STPS todavía no publica los lineamientos de cómo debe ser el registro. Mientras tanto, lo más prudente es que cada registro deje evidencia: quién, a qué hora, desde dónde y quién corrigió qué.</p>
 </div></section>
 
-<section class="service-section theme-dark" aria-labelledby="feat-title"><div class="container"><div class="service-heading"><span class="eyebrow">CÓMO FUNCIONA</span><h2 id="feat-title">Un registro que deja evidencia. <em>Sin libreta y sin Excel.</em></h2></div>
+<section class="service-section at-methods-sec" aria-labelledby="metodos-title"><span class="at-shape at-ring m-ring" aria-hidden="true"></span><div class="container"><div class="service-heading"><span class="section-label">CÓMO CHECA TU EQUIPO</span><h2 id="metodos-title">Tú eliges cómo se registra. <em>Combínalas como quieras.</em></h2></div>
+<div class="at-methods">
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Celular</h3><p>Se instala como app en iOS y Android. Cada quien checa con su cuenta.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><h3>GPS con perímetro</h3><p>Solo se puede checar dentro de la ubicación que autorices.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-qr"/></svg></span><h3>Código QR</h3><p>Pega un QR en la entrada y tu equipo lo escanea al llegar y al salir.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-selfie"/></svg></span><h3>Selfie</h3><p>Una foto al checar para confirmar que es la persona correcta.</p></article>
+</div>
+<div class="at-fp" id="huella"><span class="at-shape at-ring f-ring" aria-hidden="true"></span><span class="at-shape at-dots f-dots" aria-hidden="true"></span>
+<div style="position:relative;z-index:1"><span class="at-tag">También con hardware</span><h3>¿Prefieres un checador fijo? <em>Conecta un lector de huella digital.</em></h3>
+<p>Tu equipo pone el dedo al llegar y al salir, y el registro entra al mismo sistema que el celular: con folio, hora del servidor y bitácora.</p>
+<ul><li>Ideal para planta, bodega o mostrador.</li><li>Puedes mezclarlo: huella en la entrada y celular para el personal en campo.</li><li>Te decimos qué lector conviene en la demo.</li></ul></div>
+<div class="at-fp-art" aria-hidden="true"><div class="at-reader"><div class="at-reader-pad"><svg><use href="#i-finger"/></svg></div><span class="at-reader-led">● LISTO</span></div>
+<div class="at-ticket"><small><span>Entrada</span><span>✓ Huella</span></small><b>07:58</b><p><span>Folio</span><span>AT-004822</span></p></div></div>
+</div>
+</div></section>
+
+<section class="service-section theme-dark at-feat-sec" aria-labelledby="feat-title"><span class="at-shape at-ring x-ring" aria-hidden="true"></span><span class="at-shape at-sq x-sq" aria-hidden="true"></span><div class="container"><div class="service-heading"><span class="eyebrow">CÓMO FUNCIONA</span><h2 id="feat-title">Un registro que deja evidencia. <em>Sin libreta y sin Excel.</em></h2></div>
 <div class="at-feat">
-<article><h3>Desde el celular</h3><p>Entrada, salida y descansos. Se instala como app en iOS y Android, sin comprar relojes checadores.</p></article>
-<article><h3>Validación a tu medida</h3><p>Cuenta individual, GPS con perímetro autorizado, código QR o selfie. Combínalas según tu política.</p></article>
-<article><h3>Folio y confirmación</h3><p>Cada registro sale con folio y hora del servidor, y el trabajador lo confirma.</p></article>
-<article><h3>Correcciones con aprobación</h3><p>Si alguien olvida checar, solicita la corrección y un supervisor la aprueba. El registro original no se borra.</p></article>
-<article><h3>Bitácora de auditoría</h3><p>Queda el historial de quién hizo qué y cuándo, listo para revisarlo si lo necesitas.</p></article>
-<article><h3>Reportes</h3><p>Exporta la asistencia de tu equipo cuando la necesites.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span><h3>Folio y confirmación</h3><p>Cada registro sale con folio y hora del servidor, y el trabajador lo confirma.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-edit"/></svg></span><h3>Correcciones con aprobación</h3><p>Si alguien olvida checar, solicita la corrección y un supervisor la aprueba. El registro original no se borra.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-history"/></svg></span><h3>Bitácora de auditoría</h3><p>Queda el historial de quién hizo qué y cuándo, listo para revisarlo si lo necesitas.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Reportes</h3><p>Exporta la asistencia de tu equipo cuando la necesites.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Sin instalar nada raro</h3><p>Funciona en el celular que tu equipo ya tiene. El lector de huella es opcional.</p></article>
+<article><span class="at-ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>Validación a tu medida</h3><p>Cuenta individual, GPS, QR, selfie o huella. Define la regla por ubicación.</p></article>
 </div></div></section>
 
-<section class="service-section" id="precios" aria-labelledby="precios-title"><div class="container"><div class="service-heading"><span class="section-label">PRECIOS</span><h2 id="precios-title">Pagas por el tamaño de tu equipo. <em>Sin letra chiquita.</em></h2></div>
+<section class="service-section at-steps-sec" aria-labelledby="pasos-title"><span class="at-shape at-dots-ink s-dots" aria-hidden="true"></span><div class="container"><div class="service-heading"><span class="section-label">CÓMO EMPIEZAS</span><h2 id="pasos-title">De la libreta al registro electrónico, <em>en 3 pasos.</em></h2></div>
+<ol class="at-steps">
+<li><h3>Demo de 15 min</h3><p>Te enseñamos Attendia por WhatsApp o videollamada.</p></li>
+<li><h3>Definimos tus reglas</h3><p>Ubicaciones, horarios y cómo checa cada quien: celular, QR o huella.</p></li>
+<li><h3>Tu equipo registra</h3><p>Cada entrada y salida queda con folio y evidencia.</p></li>
+</ol>
+</div></section>
+
+<section class="service-section at-prices-sec" id="precios" aria-labelledby="precios-title"><span class="at-shape at-disc p-disc" aria-hidden="true"></span><div class="container"><div class="service-heading"><span class="section-label">PRECIOS</span><h2 id="precios-title">Pagas por el tamaño de tu equipo. <em>Sin letra chiquita.</em></h2></div>
 <div class="at-prices">
-<article class="is-lead"><h3>Inicio</h3><span class="at-cap">hasta 15 empleados</span><span class="at-amt">$499 <small>/mes + IVA</small></span></article>
+<article class="is-lead"><span class="at-pill">Desde $33 por persona</span><h3>Inicio</h3><span class="at-cap">hasta 15 empleados</span><span class="at-amt">$499 <small>/mes + IVA</small></span></article>
 <article><h3>Equipo</h3><span class="at-cap">hasta 30 empleados</span><span class="at-amt">$899 <small>/mes + IVA</small></span></article>
 <article><h3>Negocio</h3><span class="at-cap">hasta 50 empleados</span><span class="at-amt">$1,399 <small>/mes + IVA</small></span></article>
 <article><h3>Empresa</h3><span class="at-cap">hasta 100 empleados</span><span class="at-amt">$2,499 <small>/mes + IVA</small></span></article>
 </div>
-<p class="at-legal">¿Más de 100 empleados? Te cotizamos. Incluye almacenamiento en la nube, actualizaciones y soporte técnico estándar.</p>
+<p class="at-legal">¿Más de 100 empleados? Te cotizamos. Incluye almacenamiento en la nube, actualizaciones y soporte técnico estándar. El lector de huella se cotiza aparte según el equipo que elijas.</p>
 </div></section>
 
 <section class="service-section" aria-labelledby="faq-title"><div class="container faq-layout"><div class="service-heading"><span class="section-label">PREGUNTAS</span><h2 id="faq-title">Antes de<br><em>la demo.</em></h2></div><div class="service-faq">
 <details><summary>¿Attendia hace que mi empresa cumpla con la ley?</summary><p>Attendia te ayuda a llevar el registro electrónico de jornada que pide la reforma y a que cada registro deje evidencia. La STPS aún no publica los lineamientos, así que nadie puede prometer hoy un cumplimiento garantizado. Te recomendamos revisarlo también con tu asesor laboral.</p></details>
-<details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tu equipo registra desde su celular y lo validas con GPS, QR o selfie.</p></details>
+<details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tu equipo puede registrar desde su celular y lo validas con GPS, QR o selfie. Si prefieres un checador fijo, puedes conectar un lector de huella digital.</p></details>
+<details><summary>¿Cómo funciona el lector de huella?</summary><p>Conectas un lector de huella digital y cada registro entra a Attendia igual que desde el celular, con folio y bitácora. La huella es un dato personal sensible: necesitas el consentimiento expreso y por escrito de cada trabajador. En la demo te decimos qué lector conviene para tu caso.</p></details>
 <details><summary>¿Qué pasa si alguien olvida checar?</summary><p>Solicita una corrección, la aprueba su supervisor y queda guardado tanto el registro original como el corregido.</p></details>
 <details><summary>¿Sirve si tengo personal en campo o en varias ubicaciones?</summary><p>Sí: puedes definir perímetros autorizados por ubicación y validar con GPS. Cuéntanos tu caso en la demo.</p></details>
 <details><summary>¿Quién está detrás?</summary><p>SAC Technology Studio, en Zapopan, Jalisco. Hacemos software e IA para pymes mexicanas.</p></details>
 </div></div></section>
 
-<section class="caio-lp-close" aria-labelledby="close-title"><div class="container caio-lp-close-inner"><div><span class="section-label">FALTAN SEMANAS, NO MESES</span><h2 id="close-title">Te lo enseñamos <em>en 15 minutos.</em></h2><p>Desde $499 al mes + IVA. Sin hardware.</p></div><div class="caio-lp-close-actions"><a class="button button-dark" href="#contacto" data-cta="cierre">Agendar demo <span aria-hidden="true">↑</span></a><a class="text-link" href="https://wa.me/523330589227?text=Hola%2C%20quiero%20ver%20Attendia%20(registro%20de%20jornada)." target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a></div></div></section>
+<section class="caio-lp-close" aria-labelledby="close-title"><span class="at-shape at-ring c-ring" aria-hidden="true"></span><span class="at-shape at-ring c-ring2" aria-hidden="true"></span><div class="container caio-lp-close-inner"><div><span class="section-label">FALTAN SEMANAS, NO MESES</span><h2 id="close-title">Te lo enseñamos <em>en 15 minutos.</em></h2><p>Desde $499 al mes + IVA. Con el celular de tu equipo o con lector de huella.</p></div><div class="caio-lp-close-actions"><a class="button button-dark" href="#contacto" data-cta="cierre">Agendar demo <span aria-hidden="true">↑</span></a><a class="text-link" href="https://wa.me/523330589227?text=Hola%2C%20quiero%20ver%20Attendia%20(registro%20de%20jornada)." target="_blank" rel="noopener noreferrer" data-whatsapp>Prefiero escribir por WhatsApp</a></div></div></section>
 </main>
 <footer class="footer theme-dark caio-lp-footer"><div class="container footer-bottom"><span>© <span id="year">2026</span> SAC. Technology Studio · Zapopan, Jalisco.</span><a href="/privacidad.html">Aviso de privacidad</a><button type="button" data-cookie-settings hidden>Cookies</button></div></footer>
+<script>
+(function(){var d=Math.ceil((new Date('2027-01-01T00:00:00-06:00')-Date.now())/864e5),n=document.getElementById('at-days'),t=document.getElementById('at-days-text');if(!n||!t)return;if(d>1){n.textContent=d;}else if(d===1){n.textContent='1';t.textContent='día para que el registro electrónico de jornada sea obligatorio.';}else{n.textContent='Ya';t.textContent='es obligatorio el registro electrónico de jornada. ¿Tu equipo ya registra?';}})();
+</script>
 </body></html>
